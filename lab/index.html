@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Interactive Lab by Jianrui Huang: zero-dependency HTML5 Canvas and vanilla JS side experiments designed for one-handed portrait mobile play.">
+  <meta name="theme-color" content="#173454">
+  <link rel="canonical" href="https://neymarjerry666-ux.github.io/lab/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Interactive Lab | Jianrui Huang">
+  <meta property="og:description" content="Zero-dependency HTML5 Canvas and vanilla JS side experiments designed for one-handed portrait mobile play.">
+  <meta property="og:url" content="https://neymarjerry666-ux.github.io/lab/">
+  <meta property="og:image" content="https://neymarjerry666-ux.github.io/assets/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Interactive Lab | Jianrui Huang</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23173454'/%3E%3Cpath d='M5 10h22M5 17h22M5 24h22M11 24L22 10' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="./lab.css">
+  <script src="./manifest.js" defer></script>
+  <script src="./lab.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#lab-main" data-t="skip">Skip to lab items</a>
+
+  <header class="wrap mast">
+    <a class="identity" href="../index.html">
+      <span class="rails" aria-hidden="true"></span>
+      <span data-t="back">← Back to Portfolio</span>
+    </a>
+    <div class="mast-right">
+      <div class="lang-switch" role="group" aria-label="Language switch" data-t-aria="lang.aria">
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+        <span class="lang-sep" aria-hidden="true">/</span>
+        <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false" lang="zh-Hans">中文</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="lab-main" class="wrap lab-main">
+    <section aria-labelledby="lab-title">
+      <p class="discipline" data-t="kicker">Side experiments · Zero dependencies</p>
+      <h1 id="lab-title" class="lab-h1" data-t="title">Interactive Lab</h1>
+      <p class="lab-lead" data-t="lead">A quiet corner kept separate from formal digital engineering case studies. Each experiment is built with plain HTML5 Canvas/SVG and vanilla JavaScript, designed for one-handed portrait mobile play.</p>
+    </section>
+
+    <section id="lab-grid" class="lab-grid" aria-label="Interactive lab experiments">
+      <!-- Static fallback cards automatically upgraded by lab/lab.js from lab/manifest.js -->
+      <article class="lab-card" data-work="claw-machine">
+        <div class="lab-card-body">
+          <h2>Transparent Claw Machine</h2>
+          <p>Clear acrylic cabinet with mechanical gantry, articulated claw, and one-handed mobile controls.</p>
+          <div class="lab-card-actions">
+            <a class="btn-primary" href="./claw-machine/index.html">Play Claw Machine</a>
+          </div>
+        </div>
+      </article>
+      <article class="lab-card" data-work="pelican-bicycle">
+        <div class="lab-card-body">
+          <h2>Pelican on a Bicycle</h2>
+          <p>Articulated pelican pedalling a spoked road bicycle with cadence telemetry and wing-flap honk.</p>
+          <div class="lab-card-actions">
+            <a class="btn-primary" href="./pelican-bicycle/index.html">Ride Pelican Bicycle</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <p class="lab-note" data-t="note">Registry-driven mounting: adding a new standalone folder under lab/&lt;slug&gt;/index.html and registering it in lab/manifest.js automatically mounts a new card here with return navigation.</p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Pelican on a Bicycle: zero-dependency HTML5 Canvas kinetic sketch designed for one-handed portrait mobile play.">
+  <title>Pelican on a Bicycle | Interactive Lab</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23173454'/%3E%3Cpath d='M5 10h22M5 17h22M5 24h22M11 24L22 10' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../lab.css">
+  <script src="./pelican.js" defer></script>
+</head>
+<body class="toy-shell">
+  <header class="wrap toy-bar">
+    <nav class="toy-nav" aria-label="Lab navigation">
+      <a class="toy-back" href="../index.html" data-t="backLab">← Interactive Lab</a>
+      <a class="toy-sub-link" href="../../index.html" data-t="backMain">Portfolio</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Language switch">
+      <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+      <span class="lang-sep" aria-hidden="true">/</span>
+      <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false" lang="zh-Hans">中文</button>
+    </div>
+  </header>
+
+  <main class="toy-stage-wrap">
+    <div class="toy-head">
+      <h1 data-t="title">Pelican on a Bicycle</h1>
+      <div class="toy-stats">
+        <span id="bike-speed">16.2 km/h</span>
+        <span id="bike-dist">0 m</span>
+      </div>
+    </div>
+
+    <div class="toy-canvas-card">
+      <canvas id="pelican-canvas" width="360" height="320" aria-label="Animated pelican riding a bicycle"></canvas>
+      <div class="toy-status">
+        <span id="bike-msg" aria-live="polite">Tap or hold Pedal to speed up; tap Flap &amp; Honk anytime.</span>
+      </div>
+    </div>
+
+    <div class="thumb-pad" role="group" aria-label="One-handed bicycle controls">
+      <button type="button" class="thumb-btn" id="btn-honk" data-t="honk">Flap &amp; Honk</button>
+      <button type="button" class="thumb-btn thumb-btn-primary" id="btn-pedal" data-t="pedal">Pedal Boost</button>
+      <button type="button" class="thumb-btn" id="btn-gear" data-t="gear">Gear 2</button>
+    </div>
+
+    <div class="toy-secondary-row">
+      <button type="button" class="toy-mini-btn" id="btn-cruise" aria-pressed="true" data-t="cruiseOn">Cruise: On</button>
+      <a class="toy-sub-link" href="../claw-machine/index.html" data-t="nextToy">Try Claw Machine →</a>
+    </div>
+  </main>
+</body>
+</html>
