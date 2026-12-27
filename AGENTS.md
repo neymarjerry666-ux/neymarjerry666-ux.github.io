@@ -23,12 +23,13 @@ The following terms **must never appear** in any published site HTML, JS (includ
 
 | Category | Forbidden Terms |
 | --- | --- |
-| Course / internal codes | `RECO7613`, `7613`, `RECO7609`, `7609` |
-| Unapproved project / institution labels | `AI-BEANiE`, `Dundee`, `邓迪国际学院` |
+| Course / internal codes | `RECO7613`, `7613`, `RECO7609`, `7609`, generic `\bRECO\d{4}\b` |
+| Unapproved project / institution / site labels | `AI-BEANiE`, `Dundee`, `邓迪`, `邓迪国际学院`, `新田`, `Xintian`, `闰悦`, `Runyue` |
 | Unverified / overstated test claims | `blind`, `盲测`, `beat raw AI`, `4/4 vs 1/1` |
 | Incorrect tool / scope terminology | `open 3d`, `BIM/IFC`, `BIM (IFC)` |
 | Weak / unprofessional self-descriptors | `currently learning`, `学习中` |
 | Prohibited legal / production claims | `法定电子签章`, `生产 API`, `在线大模型` |
+| Plaintext phone numbers / prefixes | `+852`, `+86`, `6949 2881`, `135 3816` |
 
 ---
 

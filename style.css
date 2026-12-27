@@ -1346,16 +1346,6 @@ figcaption {
 }
 
 /* AI BIM Checker Prototype Panel */
-.staging-tag {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--muted);
-  background: var(--wash);
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  padding: 5px 10px;
-}
-
 .proto-card {
   border: 1px solid var(--line);
   border-radius: 5px;

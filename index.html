@@ -458,7 +458,7 @@
                 <td class="code-ref">TB 10082-2017 §7.4</td>
                 <td class="num" data-i18n="station.code.r4.req">Yard tracks only</td>
                 <td class="num code-val" data-i18n="station.code.r4.val">Yard tracks only</td>
-                <td data-i18n="station.code.rule.dgnlib">Custom DGNLib Feature Definition</td>
+                <td data-i18n="station.code.rule.dgnlibManual">DGNLib geometry + manual placement check</td>
               </tr>
               <tr data-code-std="TB 10082-2017">
                 <th scope="row" data-i18n="station.code.r5.param">Main and A-D turnout type</th>
@@ -507,7 +507,7 @@
 
       <div class="case-grid">
         <div class="case-copy">
-          <p data-i18n="aibim.p1">Built as an offline interactive companion to my short paper on AI-assisted checking of building information models and conditions for professional sign-off, this prototype explores how language-assisted drafting can be constrained by deterministic engineering verification on a synthetic 16-storey office building model.</p>
+          <p data-i18n="aibim.p1">Built as an offline interactive companion to my short paper on AI-assisted checking of building information models and conditions for professional sign-off, this prototype explores how language-assisted drafting can be constrained by deterministic engineering verification on a synthetic 16-storey office building model (Harbour Tower).</p>
 
           <h3 data-i18n="aibim.h3_1">Deterministic rule recalculation and ghost comparison</h3>
           <p data-i18n="aibim.p2">Rather than trusting unconstrained model prose for geometric checks, quantitative checks are recalculated deterministically from structured element parameters. Proposed design adjustments are inspected through a pre- vs post-remediation ghost overlay so reviewers can compare original and revised building geometry side by side before accepting a change.</p>
@@ -520,7 +520,6 @@
 
           <div class="action-links">
             <a class="btn-primary" href="demos/ai-bim-checker/?demo" data-i18n="aibim.link.demo">Open visitor interactive demo (?demo)</a>
-            <span class="staging-tag" data-i18n="aibim.link.status">Visitor staging shell · awaiting ai-bim-checker/web/ drop-in</span>
           </div>
         </div>
 
@@ -539,32 +538,32 @@
                 <span class="proto-badge" data-i18n="aibim.badge.synthetic">Synthetic 16-storey prototype</span>
               </div>
               <div class="proto-blueprint" aria-hidden="true">
-                <svg viewBox="0 0 580 190" width="580" height="190" role="img" aria-label="Schematic of deterministic parameter recalculation">
+                <svg viewBox="0 0 600 190" width="600" height="190" role="img" aria-label="Schematic of deterministic parameter recalculation">
                   <g fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1">
-                    <rect x="14" y="24" width="164" height="142" rx="4"/>
-                    <rect x="208" y="24" width="164" height="142" rx="4"/>
-                    <rect x="402" y="24" width="164" height="142" rx="4"/>
+                    <rect x="12" y="24" width="174" height="142" rx="4"/>
+                    <rect x="213" y="24" width="174" height="142" rx="4"/>
+                    <rect x="414" y="24" width="174" height="142" rx="4"/>
                   </g>
-                  <g fill="#d7e3ef" font-family="ui-monospace, Menlo, monospace" font-size="10">
-                    <text x="26" y="48" fill="#ffffff" font-weight="600">ELEMENT SCHEMA</text>
-                    <text x="26" y="74">L01–L16 office grid</text>
-                    <text x="26" y="96">Clear height &amp; width</text>
-                    <text x="26" y="118">Stair &amp; exit params</text>
-                    <text x="26" y="140">Synthetic JSON input</text>
+                  <g fill="#d7e3ef" font-family="ui-monospace, Menlo, monospace" font-size="9">
+                    <text x="22" y="48" fill="#ffffff" font-weight="600" data-i18n="aibim.svg.s1.h1">ELEMENT SCHEMA</text>
+                    <text x="22" y="74" data-i18n="aibim.svg.s1.l1">1F–16F Harbour Tower</text>
+                    <text x="22" y="96" data-i18n="aibim.svg.s1.l2">Clear height &amp; width</text>
+                    <text x="22" y="118" data-i18n="aibim.svg.s1.l3">Corridor, door, window, room</text>
+                    <text x="22" y="140" data-i18n="aibim.svg.s1.l4">Synthetic JSON input</text>
 
-                    <text x="220" y="48" fill="#ffffff" font-weight="600">RULE ENGINE</text>
-                    <text x="220" y="74">Deterministic parser</text>
-                    <text x="220" y="96">Threshold equations</text>
-                    <text x="220" y="118">Zero free-text math</text>
-                    <text x="220" y="140">Reproducible delta</text>
+                    <text x="223" y="48" fill="#ffffff" font-weight="600" data-i18n="aibim.svg.s1.h2">RULE ENGINE</text>
+                    <text x="223" y="74" data-i18n="aibim.svg.s1.l5">Deterministic parser</text>
+                    <text x="223" y="96" data-i18n="aibim.svg.s1.l6">Threshold equations</text>
+                    <text x="223" y="118" data-i18n="aibim.svg.s1.l7">Zero free-text math</text>
+                    <text x="223" y="140" data-i18n="aibim.svg.s1.l8">Reproducible delta</text>
 
-                    <text x="414" y="48" fill="#ffffff" font-weight="600">CHECK LEDGER</text>
-                    <text x="414" y="74">Element ID trace</text>
-                    <text x="414" y="96">Measured vs limit</text>
-                    <text x="414" y="118">Flagged exceptions</text>
-                    <text x="414" y="140">Pending review</text>
+                    <text x="424" y="48" fill="#ffffff" font-weight="600" data-i18n="aibim.svg.s1.h3">CHECK LEDGER</text>
+                    <text x="424" y="74" data-i18n="aibim.svg.s1.l9">Element ID trace</text>
+                    <text x="424" y="96" data-i18n="aibim.svg.s1.l10">Measured vs limit</text>
+                    <text x="424" y="118" data-i18n="aibim.svg.s1.l11">Provenance flags</text>
+                    <text x="424" y="140" data-i18n="aibim.svg.s1.l12">Pending review</text>
                   </g>
-                  <path d="M182 95h20M197 90l5 5-5 5M376 95h20M391 90l5 5-5 5" stroke="#ffffff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M190 95h18M203 90l5 5-5 5M391 95h18M404 90l5 5-5 5" stroke="#ffffff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
               </div>
               <p class="proto-note" data-i18n="aibim.p.recalc.desc">Structured building element parameters from the synthetic 16-storey office dataset are evaluated by deterministic checks so arithmetic and geometric thresholds never rely on unverified prose generation.</p>
@@ -578,7 +577,7 @@
                 <span class="proto-badge" data-i18n="aibim.badge.synthetic">Synthetic 16-storey prototype</span>
               </div>
               <div class="proto-blueprint" aria-hidden="true">
-                <svg viewBox="0 0 520 190" width="520" height="190" role="img" aria-label="Schematic of 16-storey elevation ghost overlay">
+                <svg viewBox="0 0 540 190" width="540" height="190" role="img" aria-label="Schematic of 16-storey elevation ghost overlay">
                   <g fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1">
                     <rect x="44" y="22" width="118" height="146"/>
                     <line x1="44" y1="40" x2="162" y2="40"/><line x1="44" y1="58" x2="162" y2="58"/>
@@ -586,17 +585,17 @@
                     <line x1="44" y1="112" x2="162" y2="112"/><line x1="44" y1="130" x2="162" y2="130"/>
                     <line x1="44" y1="148" x2="162" y2="148"/>
                   </g>
-                  <rect x="76" y="76" width="54" height="18" fill="rgba(184,107,25,0.34)" stroke="#f0b26a" stroke-dasharray="4 3" stroke-width="1.4"/>
-                  <rect x="242" y="22" width="118" height="146" fill="none" stroke="#ffffff" stroke-width="1.4"/>
-                  <rect x="268" y="76" width="66" height="18" fill="rgba(255,255,255,0.16)" stroke="#ffffff" stroke-width="1.5"/>
-                  <rect x="274" y="76" width="54" height="18" fill="none" stroke="#f0b26a" stroke-dasharray="4 3" stroke-width="1.3"/>
+                  <rect x="76" y="130" width="54" height="18" fill="rgba(184,107,25,0.34)" stroke="#f0b26a" stroke-dasharray="4 3" stroke-width="1.4"/>
+                  <rect x="236" y="22" width="118" height="146" fill="none" stroke="#ffffff" stroke-width="1.4"/>
+                  <rect x="262" y="130" width="66" height="18" fill="rgba(255,255,255,0.16)" stroke="#ffffff" stroke-width="1.5"/>
+                  <rect x="268" y="130" width="54" height="18" fill="none" stroke="#f0b26a" stroke-dasharray="4 3" stroke-width="1.3"/>
                   <g fill="#d7e3ef" font-family="ui-monospace, Menlo, monospace" font-size="11">
-                    <text x="172" y="99" fill="#ffffff">→</text>
-                    <text x="382" y="56" fill="#ffffff" font-weight="600">GHOST DELTA</text>
-                    <text x="382" y="80" fill="#f0b26a">--- Pre-fix ghost</text>
-                    <text x="382" y="102" fill="#ffffff">─── Post-fix solid</text>
-                    <text x="382" y="128">16-storey synthetic</text>
-                    <text x="382" y="148">elevation preview</text>
+                    <text x="192" y="99" fill="#ffffff">→</text>
+                    <text x="374" y="56" fill="#ffffff" font-weight="600" data-i18n="aibim.svg.s2.h">GHOST DELTA</text>
+                    <text x="374" y="80" fill="#f0b26a" data-i18n="aibim.svg.s2.l1">--- Pre-fix ghost</text>
+                    <text x="374" y="102" fill="#ffffff" data-i18n="aibim.svg.s2.l2">─── Post-fix solid</text>
+                    <text x="374" y="128" data-i18n="aibim.svg.s2.l3">16-storey synthetic</text>
+                    <text x="374" y="148" data-i18n="aibim.svg.s2.l4">elevation preview</text>
                   </g>
                 </svg>
               </div>
@@ -611,22 +610,22 @@
                 <span class="proto-badge" data-i18n="aibim.badge.unverified">HK statutory applicability unverified</span>
               </div>
               <div class="proto-blueprint" aria-hidden="true">
-                <svg viewBox="0 0 520 190" width="520" height="190" role="img" aria-label="Schematic of controlled clause extraction">
-                  <rect x="26" y="26" width="212" height="138" rx="4" fill="rgba(14,25,41,0.34)" stroke="rgba(255,255,255,0.28)"/>
-                  <rect x="282" y="26" width="212" height="138" rx="4" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.42)"/>
-                  <path d="M242 95h34M270 90l6 5-6 5" stroke="#ffffff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-                  <g fill="#d7e3ef" font-family="ui-monospace, Menlo, monospace" font-size="11">
-                    <text x="42" y="52" fill="#ffffff" font-weight="600">SOURCE PASSAGE</text>
-                    <text x="42" y="78">Clause ID &amp; excerpt</text>
-                    <text x="42" y="100">Fixed local corpus</text>
-                    <text x="42" y="122">HK statutory scope:</text>
-                    <text x="42" y="142" fill="#f0b26a">Unverified (prototype)</text>
+                <svg viewBox="0 0 540 190" width="540" height="190" role="img" aria-label="Schematic of controlled clause extraction">
+                  <rect x="24" y="26" width="222" height="138" rx="4" fill="rgba(14,25,41,0.34)" stroke="rgba(255,255,255,0.28)"/>
+                  <rect x="294" y="26" width="222" height="138" rx="4" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.42)"/>
+                  <path d="M252 95h34M280 90l6 5-6 5" stroke="#ffffff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                  <g fill="#d7e3ef" font-family="ui-monospace, Menlo, monospace" font-size="10.5">
+                    <text x="40" y="52" fill="#ffffff" font-weight="600" data-i18n="aibim.svg.s3.h1">SOURCE PASSAGE</text>
+                    <text x="40" y="78" data-i18n="aibim.svg.s3.l1">Clause ID &amp; excerpt</text>
+                    <text x="40" y="100" data-i18n="aibim.svg.s3.l2">Fixed local corpus</text>
+                    <text x="40" y="122" data-i18n="aibim.svg.s3.l3">HK statutory scope:</text>
+                    <text x="40" y="142" fill="#f0b26a" data-i18n="aibim.svg.s3.l4">Unverified (prototype)</text>
 
-                    <text x="298" y="52" fill="#ffffff" font-weight="600">STRUCTURED RULE</text>
-                    <text x="298" y="78">Target parameter</text>
-                    <text x="298" y="100">Operator &amp; threshold</text>
-                    <text x="298" y="122">Verbatim citation link</text>
-                    <text x="298" y="142">Reviewer audit note</text>
+                    <text x="310" y="52" fill="#ffffff" font-weight="600" data-i18n="aibim.svg.s3.h2">STRUCTURED RULE</text>
+                    <text x="310" y="78" data-i18n="aibim.svg.s3.l5">Target parameter</text>
+                    <text x="310" y="100" data-i18n="aibim.svg.s3.l6">Operator &amp; threshold</text>
+                    <text x="310" y="122" data-i18n="aibim.svg.s3.l7">Verbatim citation link</text>
+                    <text x="310" y="142" data-i18n="aibim.svg.s3.l8">Reviewer audit note</text>
                   </g>
                 </svg>
               </div>
@@ -641,22 +640,22 @@
                 <span class="proto-badge" data-i18n="aibim.badge.nosignoff">Not professional sign-off</span>
               </div>
               <div class="proto-blueprint" aria-hidden="true">
-                <svg viewBox="0 0 520 190" width="520" height="190" role="img" aria-label="Schematic of human review gate state machine">
+                <svg viewBox="0 0 540 190" width="540" height="190" role="img" aria-label="Schematic of human review gate state machine">
                   <g fill="rgba(14,25,41,0.34)" stroke="rgba(255,255,255,0.32)">
-                    <rect x="24" y="64" width="124" height="62" rx="4"/>
-                    <rect x="196" y="64" width="128" height="62" rx="4"/>
-                    <rect x="372" y="64" width="124" height="62" rx="4"/>
+                    <rect x="20" y="64" width="136" height="62" rx="4"/>
+                    <rect x="202" y="64" width="136" height="62" rx="4"/>
+                    <rect x="384" y="64" width="136" height="62" rx="4"/>
                   </g>
-                  <path d="M150 95h42M186 90l6 5-6 5M326 95h42M362 90l6 5-6 5" stroke="#ffffff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-                  <path d="M434 62C434 30 260 30 260 60" stroke="#f0b26a" stroke-dasharray="4 3" stroke-width="1.4" fill="none"/>
-                  <g fill="#d7e3ef" font-family="ui-monospace, Menlo, monospace" font-size="11">
-                    <text x="278" y="34" fill="#f0b26a">Edit resets gate</text>
-                    <text x="38" y="90" fill="#ffffff" font-weight="600">1. FLAGGED</text>
-                    <text x="38" y="110">Rule + clause</text>
-                    <text x="210" y="90" fill="#ffffff" font-weight="600">2. REVIEWED</text>
-                    <text x="210" y="110">Human check</text>
-                    <text x="386" y="90" fill="#ffffff" font-weight="600">3. RECORDED</text>
-                    <text x="386" y="110">Draft log only</text>
+                  <path d="M160 95h38M192 90l6 5-6 5M342 95h38M374 90l6 5-6 5" stroke="#ffffff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M452 62C452 30 270 30 270 60" stroke="#f0b26a" stroke-dasharray="4 3" stroke-width="1.4" fill="none"/>
+                  <g fill="#d7e3ef" font-family="ui-monospace, Menlo, monospace" font-size="10.5">
+                    <text x="292" y="34" fill="#f0b26a" data-i18n="aibim.svg.s4.reset">Edit resets gate</text>
+                    <text x="34" y="90" fill="#ffffff" font-weight="600" data-i18n="aibim.svg.s4.s1">1. FLAGGED</text>
+                    <text x="34" y="110" data-i18n="aibim.svg.s4.d1">Rule + clause</text>
+                    <text x="216" y="90" fill="#ffffff" font-weight="600" data-i18n="aibim.svg.s4.s2">2. REVIEWED</text>
+                    <text x="216" y="110" data-i18n="aibim.svg.s4.d2">Human check</text>
+                    <text x="398" y="90" fill="#ffffff" font-weight="600" data-i18n="aibim.svg.s4.s3">3. RECORDED</text>
+                    <text x="398" y="110" data-i18n="aibim.svg.s4.d3">Draft log only</text>
                   </g>
                 </svg>
               </div>

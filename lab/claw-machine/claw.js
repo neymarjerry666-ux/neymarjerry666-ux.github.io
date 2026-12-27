@@ -13,6 +13,15 @@
       drop: 'Drop Claw',
       refill: 'Refill capsules',
       nextToy: 'Try Pelican Bicycle →',
+      chute: 'CHUTE',
+      ariaNav: 'Lab navigation',
+      ariaLang: 'Language switch',
+      ariaCanvas: 'Transparent claw machine canvas — drag horizontally or use Left/Right arrows and Space to drop',
+      ariaControls: 'One-handed claw controls',
+      ariaLeft: 'Move claw left (hold or press Enter/Space)',
+      ariaDrop: 'Drop claw to grab capsule',
+      ariaRight: 'Move claw right (hold or press Enter/Space)',
+      ariaRefill: 'Refill all 6 capsules',
       ready: 'Hold ◀ / ▶ to align, then tap Drop.',
       lowering: 'Lowering claw…',
       grabbed: 'Capsule gripped! Carrying to chute…',
@@ -33,6 +42,15 @@
       drop: '下爪抓取',
       refill: '重新补货',
       nextToy: '试试鹈鹕骑车 →',
+      chute: '落物口',
+      ariaNav: '交互实验小馆导航',
+      ariaLang: '语言切换',
+      ariaCanvas: '透明抓娃娃机交互画布：可左右拖拽，或使用左右方向键移动并按空格键下爪',
+      ariaControls: '单手操作按钮组',
+      ariaLeft: '向左移动机械爪（长按或按回车/空格键）',
+      ariaDrop: '下爪抓取胶囊',
+      ariaRight: '向右移动机械爪（长按或按回车/空格键）',
+      ariaRefill: '重新补满 6 枚胶囊',
       ready: '按住 ◀ / ▶ 移动天车，再点下爪抓取。',
       lowering: '机械爪下降中…',
       grabbed: '抓住了！正运回落物口…',
@@ -156,6 +174,10 @@
       const k = el.dataset.t;
       if (k in pack && typeof pack[k] === 'string') el.textContent = pack[k];
     }
+    for (const el of document.querySelectorAll('[data-t-aria]')) {
+      const k = el.dataset.tAria;
+      if (k in pack && typeof pack[k] === 'string') el.setAttribute('aria-label', pack[k]);
+    }
     for (const btn of document.querySelectorAll('.lang-btn[data-lang]')) {
       btn.setAttribute('aria-pressed', String(btn.dataset.lang === lang));
     }
@@ -183,19 +205,48 @@
   }
 
   function bindHoldButton(btn, dir) {
-    const start = (e) => {
+    let btnPointerId = null;
+    const startPointer = (e) => {
       e.preventDefault();
+      btnPointerId = e.pointerId;
+      try {
+        btn.setPointerCapture(e.pointerId);
+      } catch {
+        // Ignore browsers without pointer capture support
+      }
       moveDir = dir;
       btn.classList.add('is-down');
     };
     const stop = () => {
+      if (btnPointerId !== null) {
+        try {
+          if (btn.hasPointerCapture(btnPointerId)) btn.releasePointerCapture(btnPointerId);
+        } catch {
+          // Ignore release errors
+        }
+        btnPointerId = null;
+      }
       if (moveDir === dir) moveDir = 0;
       btn.classList.remove('is-down');
     };
-    btn.addEventListener('pointerdown', start);
+    btn.addEventListener('pointerdown', startPointer);
     btn.addEventListener('pointerup', stop);
     btn.addEventListener('pointerleave', stop);
     btn.addEventListener('pointercancel', stop);
+    btn.addEventListener('keydown', (e) => {
+      if (e.key === ' ' || e.key === 'Enter') {
+        e.preventDefault();
+        moveDir = dir;
+        btn.classList.add('is-down');
+      }
+    });
+    btn.addEventListener('keyup', (e) => {
+      if (e.key === ' ' || e.key === 'Enter') {
+        e.preventDefault();
+        stop();
+      }
+    });
+    btn.addEventListener('blur', stop);
   }
 
   bindHoldButton(btnLeft, -1);
@@ -206,27 +257,56 @@
 
   // Also allow tapping/dragging horizontally inside the glass cabinet on touch or mouse
   let draggingCanvas = false;
+  let canvasPointerId = null;
+
+  function updateClawFromClientX(clientX) {
+    const rect = canvas.getBoundingClientRect();
+    if (!rect.width) return;
+    const x = ((clientX - rect.left) / rect.width) * W;
+    clawX = Math.max(MIN_X, Math.min(MAX_X, x));
+  }
+
+  function stopCanvasDrag() {
+    if (canvasPointerId !== null) {
+      try {
+        if (canvas.hasPointerCapture(canvasPointerId)) {
+          canvas.releasePointerCapture(canvasPointerId);
+        }
+      } catch {
+        // Ignore release errors
+      }
+      canvasPointerId = null;
+    }
+    draggingCanvas = false;
+  }
+
   canvas.addEventListener('pointerdown', (e) => {
     if (state !== 'idle') return;
     draggingCanvas = true;
-    const rect = canvas.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width) * W;
-    clawX = Math.max(MIN_X, Math.min(MAX_X, x));
+    canvasPointerId = e.pointerId;
+    try {
+      canvas.setPointerCapture(e.pointerId);
+    } catch {
+      // Ignore browsers without pointer capture support
+    }
+    updateClawFromClientX(e.clientX);
   });
   canvas.addEventListener('pointermove', (e) => {
     if (!draggingCanvas || state !== 'idle') return;
-    const rect = canvas.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width) * W;
-    clawX = Math.max(MIN_X, Math.min(MAX_X, x));
+    if (canvasPointerId !== null && e.pointerId !== canvasPointerId) return;
+    updateClawFromClientX(e.clientX);
   });
-  canvas.addEventListener('pointerup', () => {
-    draggingCanvas = false;
-  });
+  canvas.addEventListener('pointerup', stopCanvasDrag);
+  canvas.addEventListener('pointercancel', stopCanvasDrag);
 
   window.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowLeft') moveDir = -1;
-    else if (e.key === 'ArrowRight') moveDir = 1;
-    else if (e.key === ' ' || e.key === 'Enter') {
+    if (e.key === 'ArrowLeft') {
+      moveDir = -1;
+      btnLeft.classList.add('is-down');
+    } else if (e.key === 'ArrowRight') {
+      moveDir = 1;
+      btnRight.classList.add('is-down');
+    } else if (e.key === ' ' || e.key === 'Enter') {
       if (document.activeElement === document.body || document.activeElement === canvas) {
         e.preventDefault();
         triggerDrop();
@@ -236,8 +316,12 @@
     }
   });
   window.addEventListener('keyup', (e) => {
-    if ((e.key === 'ArrowLeft' && moveDir === -1) || (e.key === 'ArrowRight' && moveDir === 1)) {
-      moveDir = 0;
+    if (e.key === 'ArrowLeft') {
+      if (moveDir === -1) moveDir = 0;
+      btnLeft.classList.remove('is-down');
+    } else if (e.key === 'ArrowRight') {
+      if (moveDir === 1) moveDir = 0;
+      btnRight.classList.remove('is-down');
     }
   });
 
@@ -385,9 +469,12 @@
     ctx.stroke();
 
     ctx.fillStyle = '#4c5d70';
-    ctx.font = '600 10px ui-monospace, Menlo, monospace';
+    ctx.font =
+      lang === 'zh'
+        ? '600 11px "PingFang SC", "Noto Sans SC", system-ui, sans-serif'
+        : '600 10px ui-monospace, Menlo, monospace';
     ctx.textAlign = 'center';
-    ctx.fillText('CHUTE', 64, 332);
+    ctx.fillText(TEXT[lang].chute, 64, 332);
 
     // Gantry top rail
     ctx.fillStyle = '#243b5a';

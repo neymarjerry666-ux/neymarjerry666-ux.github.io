@@ -3,11 +3,12 @@
  * Zero-dependency release-gate audit script for neymarjerry666-ux.github.io
  *
  * Static Checks [1/6 - 5/6]:
- *   1. Relative resource references across .html, .js/.mjs, and .css files.
- *   2. Absolute forbidden-term denylist (19 rules) across .html, .js/.mjs, .css, and .md files
+ *   1. Relative resource references across .html, .js/.mjs, and .css files
+ *      (repo-root fallback allowed only for root-level JS; subdirectory JS checked strictly relative).
+ *   2. Absolute forbidden-term denylist (29 rules) across .html, .js/.mjs, .css, and .md files
  *      (excluding AGENTS.md policy definitions and scripts/audit_site.mjs itself).
- *   3. Zero external CDN check (no external stylesheet/script/CSS resource URLs).
- *   4. Privacy link check (no tel: links).
+ *   3. Zero external CDN check (blocks external script/link/img/iframe/CSS resource URLs).
+ *   4. Privacy link check (no tel: links; plaintext phone patterns also enforced in denylist).
  *   5. Performance, CLS, SEO/OG, favicon, and .nojekyll checks.
  *
  * End-to-End Headless Browser Smoke Check [6/6] (uses Node 22 built-in HTTP + WebSocket CDP):
@@ -15,9 +16,10 @@
  *   - Drives Headless Chrome/Chromium across Desktop (1440px) & Mobile Portrait (375/390/430px)
  *     for /, /?lang=zh, /demos/ai-bim-checker/?demo, /lab/, /lab/claw-machine/, /lab/pelican-bicycle/.
  *   - Verifies console error = 0, pageerror = 0, HTTP >= 400 = 0, horizontal overflow = 0,
- *     EN/ZH toggle & persistence, mobile touch targets >= 44px, single-row mobile nav,
- *     Table 4-1/4-2 scroll cue visibility, one-handed lightbox close, lazy image loading,
- *     ?demo gate reset, and Interactive Lab toy interactions.
+ *     EN/ZH toggle & persistence (including inline SVG and footer), mobile touch targets >= 44px,
+ *     single-row mobile nav, Table 4-1/4-2 scroll cue visibility, one-handed lightbox close,
+ *     lazy image loading, ?demo Harbour Tower 3F gate & state preservation across language switches,
+ *     and Interactive Lab toy interactions.
  *
  * Usage:
  *   node scripts/audit_site.mjs                # Run full static + E2E release gate
@@ -41,13 +43,19 @@ const DENYLIST_SELF_EXCLUSIONS = new Set(['AGENTS.md', 'scripts/audit_site.mjs']
 const RESOURCE_SELF_EXCLUSIONS = new Set(['scripts/audit_site.mjs']);
 
 const FORBIDDEN_RULES = [
+  { name: 'RECOxxxx', pattern: /\bRECO\d{4}\b/gi },
   { name: 'RECO7613', pattern: /RECO7613/gi },
   { name: '7613', pattern: /(?<!\d)7613(?!\d)/g },
   { name: 'RECO7609', pattern: /RECO7609/gi },
   { name: '7609', pattern: /(?<!\d)7609(?!\d)/g },
   { name: 'AI-BEANiE', pattern: /AI[\s-]?BEANiE/gi },
   { name: 'Dundee', pattern: /\bDundee\b/gi },
+  { name: '邓迪', pattern: /邓迪/g },
   { name: '邓迪国际学院', pattern: /邓迪国际学院/g },
+  { name: '新田', pattern: /新田/g },
+  { name: 'Xintian', pattern: /\bXintian\b/gi },
+  { name: '闰悦', pattern: /闰悦/g },
+  { name: 'Runyue', pattern: /\bRunyue\b/gi },
   { name: 'blind', pattern: /\bblind(?:ed)?\b/gi },
   { name: '盲测', pattern: /盲测/g },
   { name: 'beat raw AI', pattern: /\bbeat\s+raw\s+AI\b/gi },
@@ -60,6 +68,10 @@ const FORBIDDEN_RULES = [
   { name: '法定电子签章', pattern: /法定电子签章/g },
   { name: '生产 API', pattern: /生产\s*API/gi },
   { name: '在线大模型', pattern: /在线大模型/g },
+  { name: 'phone +852', pattern: /\+852/g },
+  { name: 'phone +86', pattern: /\+86/g },
+  { name: 'phone 6949 2881', pattern: /6949\s*2881/g },
+  { name: 'phone 135 3816', pattern: /135\s*3816/g },
 ];
 
 const EXTERNAL_OR_SPECIAL_RE = /^(?:https?:\/\/|\/\/|mailto:|data:|javascript:|blob:|about:)/i;
@@ -167,7 +179,7 @@ function parseAttributes(attrText) {
 
 function auditHtmlResources(filePath, relPath, content, report) {
   const stripped = content.replace(/<!--[\s\S]*?-->/g, (m) => m.replace(/[^\n]/g, ' '));
-  const tagRe = /<(img|source|a|link|script)\b([^>]*?)>/gi;
+  const tagRe = /<(img|source|a|link|script|iframe)\b([^>]*?)>/gi;
   let match;
 
   while ((match = tagRe.exec(stripped)) !== null) {
@@ -199,6 +211,18 @@ function auditHtmlResources(filePath, relPath, content, report) {
             file: relPath,
             line,
             detail: `External script CDN not allowed: <script src="${raw}">`,
+          });
+        } else if (tag === 'img' && attrName === 'src') {
+          report.cdnViolations.push({
+            file: relPath,
+            line,
+            detail: `External image CDN not allowed: <img src="${raw}">`,
+          });
+        } else if (tag === 'iframe' && attrName === 'src') {
+          report.cdnViolations.push({
+            file: relPath,
+            line,
+            detail: `External iframe not allowed: <iframe src="${raw}">`,
           });
         } else if (tag === 'link' && attrName === 'href') {
           const relVal = (attrMap.get('rel')?.value || '').toLowerCase();
@@ -237,7 +261,16 @@ function auditHtmlResources(filePath, relPath, content, report) {
         const line = lineNumberAt(content, tagStart);
         for (const item of srcsetAttr.value.split(',')) {
           const urlPart = item.trim().split(/\s+/)[0];
-          if (!urlPart || urlPart.startsWith('#') || EXTERNAL_OR_SPECIAL_RE.test(urlPart)) continue;
+          if (!urlPart || urlPart.startsWith('#')) continue;
+          if (/^(?:https?:\/\/|\/\/)/i.test(urlPart)) {
+            report.cdnViolations.push({
+              file: relPath,
+              line,
+              detail: `External image srcset not allowed: <${tag} srcset="${urlPart}">`,
+            });
+            continue;
+          }
+          if (EXTERNAL_OR_SPECIAL_RE.test(urlPart)) continue;
           report.checkedRefs += 1;
           const result = resolveAndCheckTarget(filePath, urlPart, false);
           if (result.ok) {
@@ -255,7 +288,7 @@ function auditHtmlResources(filePath, relPath, content, report) {
       }
     } else if (tag === 'a' || tag === 'link') {
       checkAttr('href');
-    } else if (tag === 'script') {
+    } else if (tag === 'script' || tag === 'iframe') {
       checkAttr('src');
     }
   }
@@ -399,7 +432,8 @@ function auditJsResources(filePath, relPath, content, report) {
     if (!looksLikeAssetRef) continue;
 
     report.checkedRefs += 1;
-    const result = resolveAndCheckTarget(filePath, raw, true);
+    const isRootJs = !relPath.includes('/');
+    const result = resolveAndCheckTarget(filePath, raw, isRootJs);
     if (result.ok) {
       if (result.resolved) report.resolvedTargets.add(result.resolved);
     } else {
@@ -467,6 +501,10 @@ function auditForbiddenTerms(relPath, ext, content, report) {
 }
 
 function findChromeBinary() {
+  const localAppData = process.env.LOCALAPPDATA;
+  const programFiles = process.env.PROGRAMFILES || 'C:\\Program Files';
+  const programFilesX86 = process.env['PROGRAMFILES(X86)'] || 'C:\\Program Files (x86)';
+
   const candidates = [
     process.env.CHROME_BIN,
     '/usr/bin/google-chrome',
@@ -474,6 +512,13 @@ function findChromeBinary() {
     '/usr/bin/chromium',
     '/usr/bin/chromium-browser',
     '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+    '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge',
+    path.win32.join(programFiles, 'Google', 'Chrome', 'Application', 'chrome.exe'),
+    path.win32.join(programFilesX86, 'Google', 'Chrome', 'Application', 'chrome.exe'),
+    localAppData ? path.win32.join(localAppData, 'Google', 'Chrome', 'Application', 'chrome.exe') : null,
+    path.win32.join(programFiles, 'Microsoft', 'Edge', 'Application', 'msedge.exe'),
+    path.win32.join(programFilesX86, 'Microsoft', 'Edge', 'Application', 'msedge.exe'),
+    localAppData ? path.win32.join(localAppData, 'Microsoft', 'Edge', 'Application', 'msedge.exe') : null,
   ].filter(Boolean);
 
   for (const bin of candidates) {
@@ -551,7 +596,7 @@ class CdpClient {
           else res(msg.result);
         } else if (msg.method) {
           const handlers = this.listeners.get(msg.method) || [];
-          for (const fn of handlers) fn(msg.params || {});
+          for (const fn of [...handlers]) fn(msg.params || {});
         }
       });
     });
@@ -560,6 +605,13 @@ class CdpClient {
   on(method, fn) {
     if (!this.listeners.has(method)) this.listeners.set(method, []);
     this.listeners.get(method).push(fn);
+  }
+
+  off(method, fn) {
+    const handlers = this.listeners.get(method);
+    if (!handlers) return;
+    const idx = handlers.indexOf(fn);
+    if (idx !== -1) handlers.splice(idx, 1);
   }
 
   send(method, params = {}) {
@@ -684,12 +736,17 @@ async function runHeadlessE2E(report) {
         mobile,
       });
 
+      let loadHandler;
       const loadDone = new Promise((resolve) => {
-        const handler = () => resolve();
-        client.on('Page.loadEventFired', handler);
+        loadHandler = () => resolve();
+        client.on('Page.loadEventFired', loadHandler);
       });
-      await client.send('Page.navigate', { url: `${baseUrl}${relUrl}` });
-      await Promise.race([loadDone, delay(6000)]);
+      try {
+        await client.send('Page.navigate', { url: `${baseUrl}${relUrl}` });
+        await Promise.race([loadDone, delay(6000)]);
+      } finally {
+        client.off('Page.loadEventFired', loadHandler);
+      }
       await delay(300);
     };
 
@@ -731,12 +788,14 @@ async function runHeadlessE2E(report) {
       }
     };
 
-    // 1. Desktop 1440px EN + dynamic EN/ZH switch + lazy images load check
+    // 1. Desktop 1440px EN + dynamic EN/ZH switch + inline SVG/footer sync + lazy images load check
     await navigateAndWait('/', 1440, 900, false);
     const desktopCheck = await client.eval(`(async () => {
       const initialLang = document.documentElement.lang;
       const initialTitle = document.title;
       const initialFirstDossier = document.querySelector('#dossier-list li')?.dataset?.dossier;
+      const enSvgParam = document.querySelector('[data-i18n="aibim.svg.s1.l3"]')?.textContent?.trim();
+      const hasStagingTag = Boolean(document.querySelector('.staging-tag'));
 
       // Switch to ZH via masthead button
       document.querySelector('.lang-btn[data-lang="zh"]').click();
@@ -745,6 +804,8 @@ async function runHeadlessE2E(report) {
       const zhTitle = document.title;
       const zhStored = localStorage.getItem('portfolio_lang');
       const zhFirstDossier = document.querySelector('#dossier-list li')?.dataset?.dossier;
+      const zhSvgParam = document.querySelector('[data-i18n="aibim.svg.s1.l3"]')?.textContent?.trim();
+      const zhFooterLab = document.querySelector('.footer-lab')?.textContent?.trim();
 
       // Switch back to EN via masthead button
       document.querySelector('.lang-btn[data-lang="en"]').click();
@@ -780,19 +841,39 @@ async function runHeadlessE2E(report) {
           brokenImgs.push(img.getAttribute('src'));
         }
       }
-      return { initialLang, initialTitle, initialFirstDossier, zhLang, zhTitle, zhStored, zhFirstDossier, enAgainLang, brokenImgs };
+      return {
+        initialLang,
+        initialTitle,
+        initialFirstDossier,
+        enSvgParam,
+        hasStagingTag,
+        zhLang,
+        zhTitle,
+        zhStored,
+        zhFirstDossier,
+        zhSvgParam,
+        zhFooterLab,
+        enAgainLang,
+        brokenImgs,
+      };
     })()`);
 
     if (desktopCheck.initialLang !== 'en' || desktopCheck.initialFirstDossier !== 'en-combined') {
       report.e2eIssues.push(`Desktop EN default mismatch: ${JSON.stringify(desktopCheck)}`);
     }
+    if (desktopCheck.hasStagingTag) {
+      report.e2eIssues.push('Main page still renders forbidden .staging-tag placeholder');
+    }
     if (
       desktopCheck.zhLang !== 'zh-Hans' ||
       desktopCheck.zhStored !== 'zh' ||
       desktopCheck.zhFirstDossier !== 'zh-combined' ||
-      desktopCheck.enAgainLang !== 'en'
+      desktopCheck.enAgainLang !== 'en' ||
+      desktopCheck.enSvgParam !== 'Corridor, door, window, room' ||
+      desktopCheck.zhSvgParam !== '走廊、门、窗与房间' ||
+      !desktopCheck.zhFooterLab?.includes('交互实验小馆')
     ) {
-      report.e2eIssues.push(`EN/ZH toggle failed: ${JSON.stringify(desktopCheck)}`);
+      report.e2eIssues.push(`EN/ZH toggle or SVG/footer sync failed: ${JSON.stringify(desktopCheck)}`);
     }
     if (desktopCheck.brokenImgs.length > 0) {
       report.e2eIssues.push(`Desktop lazy image load failed: ${desktopCheck.brokenImgs.join(', ')}`);
@@ -859,19 +940,65 @@ async function runHeadlessE2E(report) {
       await assertCleanPage(`Mobile ${w}px /demos/ai-bim-checker/?demo`, true);
     }
     const demoGate = await client.eval(`(async () => {
+      const hasMigrationBox = Boolean(document.querySelector('.migration-box'));
       const ack = document.getElementById('gate-ack');
       const btn = document.getElementById('gate-confirm-btn');
       const note = document.getElementById('reviewer-note');
+      const chip = document.getElementById('gate-status-chip');
+
+      // Verify Harbour Tower 3F scenario tabs (C-03, R-08, D-07)
+      const f1Label = document.getElementById('svg-detail-label').textContent;
+      document.querySelector('[data-finding="f2"]').click();
+      const f2Label = document.getElementById('svg-detail-label').textContent;
+      const f2CapVisible = getComputedStyle(document.getElementById('svg-cap-group')).display !== 'none';
+      document.querySelector('[data-finding="f3"]').click();
+      const f3Label = document.getElementById('svg-detail-label').textContent;
+      document.querySelector('[data-finding="f1"]').click();
+
+      // Confirm gate, then toggle EN/ZH and verify confirmed state persists
       ack.click();
       btn.click();
-      const confirmed = document.getElementById('gate-status-chip').classList.contains('is-confirmed');
-      note.value += ' (edited)';
+      const confirmed = chip.classList.contains('is-confirmed');
+      const customMarker = 'Custom reviewer check #42';
+      note.value = customMarker;
       note.dispatchEvent(new Event('input', { bubbles: true }));
-      const resetOk = !document.getElementById('gate-status-chip').classList.contains('is-confirmed') && !ack.checked;
-      return { confirmed, resetOk };
+      const resetOk = !chip.classList.contains('is-confirmed') && !ack.checked;
+
+      // Re-check ack and switch language EN -> ZH -> EN; verify custom note + ack + edited state survive
+      ack.click();
+      document.querySelector('.lang-btn[data-lang="zh"]').click();
+      const noteInZh = note.value;
+      const ackInZh = ack.checked;
+      const chipInZh = chip.textContent;
+      document.querySelector('.lang-btn[data-lang="en"]').click();
+      const noteBackEn = note.value;
+      const ackBackEn = ack.checked;
+
+      return {
+        hasMigrationBox,
+        f1Label,
+        f2Label,
+        f2CapVisible,
+        f3Label,
+        confirmed,
+        resetOk,
+        preservedNote: noteInZh === customMarker && noteBackEn === customMarker,
+        preservedAck: ackInZh && ackBackEn,
+        chipInZh,
+      };
     })()`);
-    if (!demoGate.confirmed || !demoGate.resetOk) {
-      report.e2eIssues.push(`Visitor demo gate interaction failed: ${JSON.stringify(demoGate)}`);
+    if (
+      demoGate.hasMigrationBox ||
+      !demoGate.f1Label.includes('C-03') ||
+      !demoGate.f2Label.includes('R-08') ||
+      !demoGate.f2CapVisible ||
+      !demoGate.f3Label.includes('D-07') ||
+      !demoGate.confirmed ||
+      !demoGate.resetOk ||
+      !demoGate.preservedNote ||
+      !demoGate.preservedAck
+    ) {
+      report.e2eIssues.push(`Visitor demo Harbour Tower 3F / gate check failed: ${JSON.stringify(demoGate)}`);
     }
 
     // 5. Interactive Lab (/lab/, claw-machine, pelican-bicycle) at 375px & 390px
@@ -889,6 +1016,18 @@ async function runHeadlessE2E(report) {
       await assertCleanPage(`Mobile ${w}px /lab/pelican-bicycle/`, true);
     }
 
+    // Verify Claw Machine ZH aria-label sync & Pelican Bicycle control
+    await navigateAndWait('/lab/claw-machine/index.html?lang=zh', 390, 844, true);
+    const clawCheck = await client.eval(`(() => {
+      const leftAria = document.getElementById('btn-left').getAttribute('aria-label') || '';
+      const canvasAria = document.getElementById('claw-canvas').getAttribute('aria-label') || '';
+      return { leftAria, canvasAria };
+    })()`);
+    if (!clawCheck.leftAria.includes('向左') || !clawCheck.canvasAria.includes('画布')) {
+      report.e2eIssues.push(`Claw Machine ZH accessibility labels failed: ${JSON.stringify(clawCheck)}`);
+    }
+
+    await navigateAndWait('/lab/pelican-bicycle/index.html', 390, 844, true);
     const labInteractive = await client.eval(`(() => {
       document.getElementById('btn-honk').click();
       const gearBefore = document.getElementById('btn-gear').textContent;

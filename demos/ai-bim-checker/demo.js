@@ -1,59 +1,127 @@
 (() => {
   const STORAGE_KEY = 'portfolio_lang';
 
+  // Authentic Harbour Tower (synthetic 16-storey office prototype) 3F scenarios
   const FINDINGS = {
     f1: {
-      y: 158,
-      svgLabel: { en: 'L06 · CORRIDOR SECTION', zh: 'L06 · 走廊净宽断面' },
-      pre: '1,050 mm',
-      post: '1,250 mm',
-      limit: '≥ 1,200 mm',
-      delta: { en: '+200 mm (meets synthetic limit)', zh: '+200 mm（满足合成阈值）' },
-      preRect: { x: 252, y: 88, w: 84, h: 72 },
-      postRect: { x: 252, y: 80, w: 114, h: 80 },
+      y: 200, // 3F
+      code: '3F C-03 [O-01]',
+      svgLabel: { en: '3F · CORRIDOR C-03 [O-01]', zh: '3F · 走廊 C-03 [规则 O-01]' },
+      preLabel: { en: 'Pre-remediation', zh: '整改前实测' },
+      postLabel: { en: 'Post-remediation', zh: '柜体收回后复算' },
+      limitLabel: { en: 'Simulated project threshold', zh: '模拟项目阈值' },
+      deltaLabel: { en: 'Deterministic status', zh: '确定性复算与来源' },
+      pre: { en: '1,050 mm', zh: '1,050 mm' },
+      post: { en: '1,250 mm', zh: '1,250 mm' },
+      limit: { en: '≥ 1,200 mm', zh: '≥ 1,200 mm' },
+      delta: {
+        en: '+200 mm · HK-D source pending',
+        zh: '+200 mm · HK-D 尺寸来源待补',
+      },
+      svgPreDim: {
+        en: 'Pre-fix: 1,050 mm (200 mm cabinet)',
+        zh: '整改前：1,050 mm（200 mm 柜体突入）',
+      },
+      svgPostDim: {
+        en: 'Post-fix: 1,250 mm (cabinet recessed)',
+        zh: '整改后：1,250 mm（柜体收回）',
+      },
+      svgLimitDim: {
+        en: 'Sim. threshold: ≥ 1,200 mm · HK-D pending',
+        zh: '模拟项目阈值：≥ 1,200 mm · HK-D 待补',
+      },
+      showCap: false,
+      preRect: { x: 242, y: 78, w: 90, h: 72 },
+      postRect: { x: 242, y: 72, w: 124, h: 78 },
       excerpt: {
-        en: 'Synthetic test clause [SYN-COR-06]: Office circulation corridor clear width in the synthetic 16-storey dataset shall not be less than 1,200 mm. Source parameter: Corridor_L06_East.width_mm. (Hong Kong statutory applicability unverified.)',
-        zh: '合成测试条文 [SYN-COR-06]：合成 16 层办公楼数据集中，办公区主要走道净宽不应小于 1,200 mm。关联构件参数：Corridor_L06_East.width_mm。（香港法例适用性未核定。）',
+        en: 'Harbour Tower 3F Corridor C-03 [Rule O-01 / HK-D]: Clear width is narrowed to 1,050 mm by a 200 mm cabinet projection. Recessing the cabinet restores clear width to 1,250 mm against the simulated project threshold of ≥ 1,200 mm. Dimension provenance remains flagged as pending confirmation (HK-D); Hong Kong statutory applicability is unverified.',
+        zh: '海港中心 3F 走廊 C-03 [规则 O-01 / HK-D]：走廊净宽受 200 mm 柜体突入影响，整改前为 1,050 mm；柜体收回后复算净宽为 1,250 mm，满足模拟项目阈值（≥ 1,200 mm）。同时标注尺寸来源待补（HK-D），香港法例适用性未核定。',
       },
       defaultNote: {
-        en: 'Widened east partition by 200 mm in synthetic model L06; deterministic delta verified against ghost overlay.',
-        zh: '已在合成模型 L06 东侧隔墙外移 200 mm，并结合虚影对比核对确定性复算差值。',
+        en: 'Verified 200 mm cabinet recess on 3F Corridor C-03 (1,050 mm -> 1,250 mm vs ≥ 1,200 mm simulated limit); HK-D dimension source remains open.',
+        zh: '已核对 3F 走廊 C-03 柜体收回 200 mm 后的净宽复算（1,050 mm → 1,250 mm，模拟阈值 ≥ 1,200 mm）；尺寸来源待补（HK-D）仍需追踪。',
       },
     },
     f2: {
-      y: 88,
-      svgLabel: { en: 'L11 · EXIT STAIR WIDTH', zh: 'L11 · 疏散楼梯净宽' },
-      pre: '1,020 mm',
-      post: '1,150 mm',
-      limit: '≥ 1,100 mm',
-      delta: { en: '+130 mm (meets synthetic limit)', zh: '+130 mm（满足合成阈值）' },
-      preRect: { x: 256, y: 92, w: 78, h: 68 },
-      postRect: { x: 256, y: 82, w: 104, h: 78 },
+      y: 200, // 3F
+      code: '3F R-08 [O-04]',
+      svgLabel: { en: '3F · ROOM R-08 [O-04]', zh: '3F · 房间 R-08 [规则 O-04]' },
+      preLabel: { en: 'Finished headroom (B21)', zh: '梁底 B21 完成面净高' },
+      postLabel: { en: 'Post-lift bound (AC8 duct)', zh: '梁底抬升后受 AC8 限高' },
+      limitLabel: { en: 'Statutory status', zh: '香港法例状态' },
+      deltaLabel: { en: 'Clearance constraint', zh: '净高约束结论' },
+      pre: { en: '2,350 mm', zh: '2,350 mm' },
+      post: { en: '2,700 mm (AC8 cap)', zh: '2,700 mm（受 AC8 限高）' },
+      limit: { en: 'Cap. 123F / APP-5 disabled', zh: '第 123F 章与 APP-5 未启用' },
+      delta: {
+        en: 'B21 raised; still capped at 2,700 mm by AC8',
+        zh: 'B21 抬升后仍受风管 AC8 限高 2,700 mm 约束',
+      },
+      svgPreDim: {
+        en: 'Pre-fix B21 soffit: 2,350 mm',
+        zh: '整改前梁底 B21 净高：2,350 mm',
+      },
+      svgPostDim: {
+        en: 'Post-lift cap (AC8 duct): 2,700 mm',
+        zh: '抬升后受风管 AC8 限高：2,700 mm',
+      },
+      svgLimitDim: {
+        en: 'HK Cap. 123F & APP-5 not enabled',
+        zh: '香港第 123F 章与 APP-5 未启用',
+      },
+      showCap: true,
+      capLabel: {
+        en: 'AC8 duct cap: 2,700 mm',
+        zh: '风管 AC8 限高：2,700 mm',
+      },
+      preRect: { x: 244, y: 104, w: 128, h: 48 },
+      postRect: { x: 244, y: 74, w: 128, h: 78 },
       excerpt: {
-        en: 'Synthetic test clause [SYN-STR-11]: Protected staircase flight clear width in the synthetic 16-storey dataset is checked against a 1,100 mm synthetic threshold. Source parameter: Stair_CoreB_L11.clear_width_mm. (Hong Kong statutory applicability unverified.)',
-        zh: '合成测试条文 [SYN-STR-11]：合成 16 层办公楼数据集中，疏散楼梯梯段净宽按 1,100 mm 合成阈值核查。关联构件参数：Stair_CoreB_L11.clear_width_mm。（香港法例适用性未核定。）',
+        en: 'Harbour Tower 3F Room R-08 [Rule O-04]: Finished clear headroom under beam soffit B21 measures 2,350 mm. Even after raising beam B21, available headroom remains bounded at 2,700 mm by overhead duct AC8. Hong Kong Cap. 123F and APP-5 provisions are explicitly not enabled and are not substituted by this prototype check.',
+        zh: '海港中心 3F 房间 R-08 [规则 O-04]：梁底 B21 处完成面净高为 2,350 mm，且梁底抬升后仍受风管 AC8 限高 2,700 mm 约束。本原型明确标注香港第 123F 章与 APP-5 法例未启用、不作法定合规替代。',
       },
       defaultNote: {
-        en: 'Adjusted Core B stair stringer offset by 130 mm on L11; awaiting independent reviewer check.',
-        zh: '已在 L11 核心筒 B 调整楼梯斜梁偏距 130 mm，待独立审阅复核。',
+        en: 'Confirmed 3F Room R-08 headroom under beam B21 is 2,350 mm and bounded at 2,700 mm by duct AC8; HK Cap. 123F and APP-5 remain disabled.',
+        zh: '已核查 3F 房间 R-08 梁底 B21 净高 2,350 mm 及抬升后风管 AC8 2,700 mm 限高约束；香港第 123F 章与 APP-5 法例未启用、不作替代。',
       },
     },
     f3: {
-      y: 46,
-      svgLabel: { en: 'L14 · LOBBY HEADROOM', zh: 'L14 · 门厅净高断面' },
-      pre: '2,280 mm',
-      post: '2,520 mm',
-      limit: '≥ 2,400 mm',
-      delta: { en: '+240 mm (meets synthetic limit)', zh: '+240 mm（满足合成阈值）' },
-      preRect: { x: 254, y: 100, w: 108, h: 60 },
-      postRect: { x: 254, y: 74, w: 108, h: 86 },
+      y: 200, // 3F
+      code: '3F D-07 [P-01 / HK-D]',
+      svgLabel: { en: '3F · DOOR D-07 [P-01 / HK-D]', zh: '3F · 门 D-07 [P-01 / HK-D]' },
+      preLabel: { en: 'Door schedule row 11', zh: '门表第 11 行状态' },
+      postLabel: { en: 'Shared door type impact', zh: '共享门型影响范围' },
+      limitLabel: { en: 'Provenance check', zh: '尺寸来源核查' },
+      deltaLabel: { en: 'Deterministic finding', zh: '确定性核查结论' },
+      pre: { en: 'Missing level field', zh: '缺失楼层字段' },
+      post: { en: '16 instances affected', zh: '影响 16 个实例' },
+      limit: { en: 'HK-D native source pending', zh: '原生尺寸生成来源待核查' },
+      delta: {
+        en: 'Schema gap + shared type review (×16)',
+        zh: '楼层字段缺失与共享门型（16 实例）待复核',
+      },
+      svgPreDim: {
+        en: 'Row 11 door schedule: level missing',
+        zh: '第 11 行门表：缺失楼层字段',
+      },
+      svgPostDim: {
+        en: 'Shared door type: 16 instances alert',
+        zh: '共享门型提示：影响 16 个实例',
+      },
+      svgLimitDim: {
+        en: 'HK-D: native dimension source pending',
+        zh: 'HK-D：原生尺寸生成来源待核查',
+      },
+      showCap: false,
+      preRect: { x: 254, y: 78, w: 62, h: 74 },
+      postRect: { x: 254, y: 78, w: 112, h: 74 },
       excerpt: {
-        en: 'Synthetic test clause [SYN-CLR-14]: Lift lobby ceiling clear headroom in the synthetic 16-storey dataset is tested against 2,400 mm after service duct routing. Source parameter: Lobby_L14.clear_height_mm. (Hong Kong statutory applicability unverified.)',
-        zh: '合成测试条文 [SYN-CLR-14]：合成 16 层办公楼数据集中，电梯厅管线综合后净高按 2,400 mm 合成阈值校核。关联构件参数：Lobby_L14.clear_height_mm。（香港法例适用性未核定。）',
+        en: 'Harbour Tower 3F Door D-07 [Rule P-01 / HK-D]: Row 11 of the door schedule is missing its level field, and native dimension generation provenance requires verification (HK-D). Because Door D-07 uses a shared door type across the synthetic 16-storey tower, any type-level edit impacts 16 instances.',
+        zh: '海港中心 3F 门 D-07 [规则 P-01 / HK-D]：第 11 行门表缺失楼层字段，且原生尺寸生成来源待核查（HK-D）。该门采用共享门型定义，修改门型参数将联动影响全楼 16 个实例，须经人工核查确认。',
       },
       defaultNote: {
-        en: 'Raised branch duct soffit by 240 mm on L14 in synthetic model; visual ghost confirms soffit shift.',
-        zh: '已在合成模型 L14 将支管底标高抬升 240 mm，虚影视图确认吊顶净高变化。',
+        en: 'Flagged row 11 missing level field on 3F Door D-07, HK-D native dimension provenance check, and shared door type scope across 16 instances.',
+        zh: '已标记 3F 门 D-07 第 11 行门表缺失楼层字段与原生尺寸生成来源待核查（HK-D），并提示共享门型影响 16 个实例。',
       },
     },
   };
@@ -65,44 +133,38 @@
       skip: 'Skip to demo',
       back: '← Back to Portfolio',
       'badge.visitor': 'Visitor Demo (?demo)',
-      'badge.direct': 'Staging Shell (add ?demo)',
+      'badge.direct': 'Offline Prototype',
       'lang.aria': 'Language switch',
-      kicker: 'Offline Research Prototype · Staging Shell',
-      title: 'AI BIM Checker — Visitor Interactive Shell',
+      kicker: 'Offline Research Prototype · Harbour Tower (Synthetic 16-Storey Office)',
+      title: 'AI BIM Checker — Visitor Interactive Prototype',
       lead:
-        'Interactive staging shell for the synthetic 16-storey office building prototype supporting the short paper on AI-assisted building model checking and conditions for professional sign-off. All paths are subpath-relative for GitHub Pages and ready for drop-in replacement by ai-bim-checker/web/.',
+        'Offline interactive companion to the short paper on AI-assisted building model checking and conditions for professional sign-off. Inspect three Level 3F Harbour Tower synthetic scenarios covering deterministic recalculation, pre/post ghost geometry comparison, controlled clause tracing, and a human confirmation gate.',
       'boundary.aria': 'Mandatory scope boundaries',
-      'b.synthetic': 'Synthetic 16-storey office prototype',
+      'b.synthetic': 'Synthetic 16-storey office prototype (Harbour Tower)',
       'b.hk': 'Hong Kong statutory applicability unverified',
       'b.exp': 'Independent four-group experiments in progress',
       'b.signoff': 'Does not constitute professional sign-off',
       'workspace.aria': 'Interactive prototype workspace',
-      'stage.title': 'Synthetic 16-Storey Elevation · Ghost Comparison',
-      'stage.sub': 'Select a synthetic finding and toggle pre/post remediation overlay',
+      'stage.title': 'Harbour Tower 16-Storey Elevation · 3F Inspection',
+      'stage.sub': 'Select a Level 3F synthetic scenario and toggle pre/post remediation ghost overlay',
       'ghost.aria': 'Geometry display mode',
       'ghost.pre': 'Pre-fix',
       'ghost.overlay': 'Ghost overlay',
       'ghost.post': 'Post-fix',
-      'findings.aria': 'Synthetic finding selector',
-      'f1.btn': 'L06 · Corridor',
-      'f2.btn': 'L11 · Staircase',
-      'f3.btn': 'L14 · Headroom',
+      'svg.aria': 'Harbour Tower synthetic 16-storey office elevation with 3F detail callout',
+      'findings.aria': 'Harbour Tower 3F scenario selector',
+      'f1.btn': '3F C-03 · O-01',
+      'f2.btn': '3F R-08 · O-04',
+      'f3.btn': '3F D-07 · P-01',
       'review.title': 'Deterministic Recalculation & Human Review Gate',
       'gate.pending': 'Pending human review',
       'gate.edited': 'Edited · Re-verify required',
       'gate.confirmed': 'Prototype review logged (non-statutory)',
-      'calc.pre': 'Pre-remediation',
-      'calc.post': 'Post-remediation',
-      'calc.limit': 'Synthetic rule threshold',
-      'calc.delta': 'Deterministic delta',
-      'clause.title': 'Controlled clause trace (synthetic test corpus)',
+      'clause.title': 'Controlled clause & provenance trace',
       'clause.unverified': 'HK statutory applicability unverified',
       'gate.noteLabel': 'Reviewer rationale (editing resets confirmation gate)',
-      'gate.ack': 'I checked the synthetic delta and understand this is not professional sign-off.',
+      'gate.ack': 'I checked the deterministic result and understand this prototype does not constitute professional sign-off.',
       'gate.confirm': 'Record prototype review',
-      'mig.summary': 'Staging note · Drop-in checklist for ai-bim-checker/web/',
-      'mig.desc':
-        'This lightweight visitor shell occupies demos/ai-bim-checker/ so the main portfolio link (?demo) and static audits work end-to-end. When ready to replace with the full ai-bim-checker/web/ build, copy its static bundle into demos/ai-bim-checker/ using relative paths only (./...) and run node scripts/audit_site.mjs.',
     },
     zh: {
       docLang: 'zh-Hans',
@@ -110,44 +172,38 @@
       skip: '跳至演示区',
       back: '← 返回主站作品集',
       'badge.visitor': '访客演示模式（?demo）',
-      'badge.direct': '占位壳视图（可附 ?demo）',
+      'badge.direct': '离线交互原型',
       'lang.aria': '语言切换',
-      kicker: '离线研究原型 · 访客占位壳',
-      title: 'AI BIM Checker — 访客交互演示壳',
+      kicker: '离线研究原型 · 海港中心（Harbour Tower 合成 16 层办公楼）',
+      title: 'AI BIM Checker — 访客交互演示原型',
       lead:
-        '面向“AI 辅助建筑模型校核与专业签核条件”课程短论文的合成 16 层办公楼交互演示占位壳。全部静态资源路径均为 GitHub Pages 子路径相对引用，可直接由 ai-bim-checker/web/ 静态产物平滑替换。',
+        '面向“AI 辅助建筑模型校核与专业签核条件”短论文构建的离线交互原型。基于海港中心（Harbour Tower）合成 16 层办公楼 3F 的三项真实原型场景，演示确定性规则复算、整改前后虚影对比、受控条文/来源追溯与人工确认门控。',
       'boundary.aria': '强制研究边界声明',
-      'b.synthetic': '合成 16 层办公楼原型',
+      'b.synthetic': '合成 16 层办公楼原型（海港中心）',
       'b.hk': '香港法例适用性未核定',
       'b.exp': '独立四组对照实验进行中',
       'b.signoff': '不构成专业签核',
       'workspace.aria': '交互原型工作台',
-      'stage.title': '合成 16 层办公楼立面 · 整改前后虚影对比',
-      'stage.sub': '切换合成发现项并对照整改前虚线轮廓与整改后实体构件',
+      'stage.title': '海港中心 16 层立面 · 3F 场景核查',
+      'stage.sub': '切换 3F 合成场景并对照整改前虚影与整改后几何约束',
       'ghost.aria': '几何叠加显示模式',
       'ghost.pre': '整改前',
       'ghost.overlay': '虚影叠加',
       'ghost.post': '整改后',
-      'findings.aria': '合成发现条目切换',
-      'f1.btn': 'L06 · 走道净宽',
-      'f2.btn': 'L11 · 疏散楼梯',
-      'f3.btn': 'L14 · 门厅净高',
+      'svg.aria': '海港中心合成 16 层办公楼立面与 3F 局部细节示意图',
+      'findings.aria': '海港中心 3F 场景切换',
+      'f1.btn': '3F 走廊 C-03 · O-01',
+      'f2.btn': '3F 房间 R-08 · O-04',
+      'f3.btn': '3F 门 D-07 · P-01',
       'review.title': '确定性规则复算与人工确认门控',
       'gate.pending': '待人工复核',
       'gate.edited': '已修改 · 须重新确认',
       'gate.confirmed': '已记录原型复核（非法定签核）',
-      'calc.pre': '整改前实测',
-      'calc.post': '整改后复算',
-      'calc.limit': '合成规则阈值',
-      'calc.delta': '确定性复算差值',
-      'clause.title': '受控条文追溯（合成测试语料）',
+      'clause.title': '受控条文与数据来源追溯',
       'clause.unverified': '香港法例适用性未核定',
       'gate.noteLabel': '审阅人备注（任意修改即重置确认门控）',
-      'gate.ack': '我已核对合成复算差值，并知悉本原型不构成专业签核。',
+      'gate.ack': '我已核对确定性复算结果，并知悉本原型不构成专业签核。',
       'gate.confirm': '记录原型复核状态',
-      'mig.summary': '迁入说明 · ai-bim-checker/web/ 替换清单',
-      'mig.desc':
-        '当前轻量访客壳部署于 demos/ai-bim-checker/，使主站「打开访客交互演示（?demo）」入口与静态巡检全链路可用。迁入完整 ai-bim-checker/web/ 产物时，只需保持子路径相对引用（./...）覆盖本目录并运行 node scripts/audit_site.mjs 校验即可。',
     },
   };
 
@@ -173,20 +229,37 @@
     })() ||
     'en';
 
+  // Per-finding reviewer state preserved across language switches and tab switches
+  const reviewStates = {};
+  for (const id of Object.keys(FINDINGS)) {
+    reviewStates[id] = {
+      customNote: null,
+      ack: false,
+      gateState: 'pending', // pending | edited | confirmed
+      logKind: 'none', // none | reset | confirmed
+      logStamp: '',
+    };
+  }
+
   let activeFinding = 'f1';
   let ghostMode = 'overlay';
-  let gateState = 'pending'; // pending | edited | confirmed
 
   const floorBand = document.getElementById('svg-floor-band');
   const detailLabel = document.getElementById('svg-detail-label');
   const preGroup = document.getElementById('svg-pre-group');
   const postGroup = document.getElementById('svg-post-group');
+  const capGroup = document.getElementById('svg-cap-group');
+  const capLabel = document.getElementById('svg-cap-label');
   const preRectEl = preGroup.querySelector('rect');
   const postRectEl = postGroup.querySelector('rect');
   const preDim = document.getElementById('svg-pre-dim');
   const postDim = document.getElementById('svg-post-dim');
   const limitDim = document.getElementById('svg-limit-dim');
 
+  const calcPreLabel = document.getElementById('calc-pre-label');
+  const calcPostLabel = document.getElementById('calc-post-label');
+  const calcLimitLabel = document.getElementById('calc-limit-label');
+  const calcDeltaLabel = document.getElementById('calc-delta-label');
   const calcPre = document.getElementById('calc-pre-val');
   const calcPost = document.getElementById('calc-post-val');
   const calcLimit = document.getElementById('calc-limit-val');
@@ -209,19 +282,40 @@
 
   function renderGateStatus() {
     const pack = TEXT[lang];
-    statusChip.classList.toggle('is-confirmed', gateState === 'confirmed');
-    if (gateState === 'confirmed') {
+    const st = reviewStates[activeFinding];
+    const f = FINDINGS[activeFinding];
+
+    ackCheck.checked = st.ack;
+    statusChip.classList.toggle('is-confirmed', st.gateState === 'confirmed');
+    if (st.gateState === 'confirmed') {
       statusChip.textContent = pack['gate.confirmed'];
-    } else if (gateState === 'edited') {
+    } else if (st.gateState === 'edited') {
       statusChip.textContent = pack['gate.edited'];
     } else {
       statusChip.textContent = pack['gate.pending'];
     }
-    confirmBtn.disabled = !ackCheck.checked || gateState === 'confirmed';
+
+    if (st.logKind === 'confirmed') {
+      gateLog.textContent =
+        lang === 'zh'
+          ? `已记录合成原型复核（${f.code} · ${st.logStamp}，非专业签核）`
+          : `Logged synthetic review (${f.code} · ${st.logStamp} · non-statutory)`;
+    } else if (st.logKind === 'reset') {
+      gateLog.textContent =
+        lang === 'zh'
+          ? '检测到备注变更：确认门控已重置，请重新勾选并复核。'
+          : 'Rationale modified: confirmation gate reset; re-verification required.';
+    } else {
+      gateLog.textContent = '';
+    }
+
+    confirmBtn.disabled = !st.ack || st.gateState === 'confirmed';
   }
 
-  function renderFinding(resetNote = true) {
+  function renderFinding() {
     const f = FINDINGS[activeFinding];
+    const st = reviewStates[activeFinding];
+
     floorBand.setAttribute('y', String(f.y));
     detailLabel.textContent = f.svgLabel[lang];
     preRectEl.setAttribute('x', String(f.preRect.x));
@@ -233,22 +327,29 @@
     postRectEl.setAttribute('width', String(f.postRect.w));
     postRectEl.setAttribute('height', String(f.postRect.h));
 
-    preDim.textContent = (lang === 'zh' ? '整改前：' : 'Pre-fix: ') + f.pre;
-    postDim.textContent = (lang === 'zh' ? '整改后：' : 'Post-fix: ') + f.post;
-    limitDim.textContent = (lang === 'zh' ? '合成阈值：' : 'Synthetic threshold: ') + f.limit;
+    preDim.textContent = f.svgPreDim[lang];
+    postDim.textContent = f.svgPostDim[lang];
+    limitDim.textContent = f.svgLimitDim[lang];
 
-    calcPre.textContent = f.pre;
-    calcPost.textContent = f.post;
-    calcLimit.textContent = f.limit;
+    if (f.showCap && f.capLabel) {
+      capGroup.style.display = '';
+      capLabel.textContent = f.capLabel[lang];
+    } else {
+      capGroup.style.display = 'none';
+    }
+
+    calcPreLabel.textContent = f.preLabel[lang];
+    calcPostLabel.textContent = f.postLabel[lang];
+    calcLimitLabel.textContent = f.limitLabel[lang];
+    calcDeltaLabel.textContent = f.deltaLabel[lang];
+    calcPre.textContent = f.pre[lang];
+    calcPost.textContent = f.post[lang];
+    calcLimit.textContent = f.limit[lang];
     calcDelta.textContent = f.delta[lang];
     clauseExcerpt.textContent = f.excerpt[lang];
 
-    if (resetNote) {
-      noteInput.value = f.defaultNote[lang];
-      ackCheck.checked = false;
-      gateState = 'pending';
-      gateLog.textContent = '';
-    }
+    // Preserve reviewer's edited note across language switches; only swap default note if untouched
+    noteInput.value = st.customNote !== null ? st.customNote : f.defaultNote[lang];
 
     for (const btn of document.querySelectorAll('[data-finding]')) {
       btn.setAttribute('aria-pressed', String(btn.dataset.finding === activeFinding));
@@ -285,7 +386,7 @@
       }
     }
 
-    renderFinding(true);
+    renderFinding();
   }
 
   for (const btn of document.querySelectorAll('[data-ghost-mode]')) {
@@ -298,36 +399,35 @@
   for (const btn of document.querySelectorAll('[data-finding]')) {
     btn.addEventListener('click', () => {
       activeFinding = btn.dataset.finding;
-      renderFinding(true);
+      renderFinding();
     });
   }
 
   noteInput.addEventListener('input', () => {
-    if (gateState === 'confirmed' || ackCheck.checked) {
-      ackCheck.checked = false;
-      gateState = 'edited';
-      gateLog.textContent =
-        lang === 'zh'
-          ? '检测到备注变更：确认门控已重置，请重新勾选并复核。'
-          : 'Rationale modified: confirmation gate reset; re-verification required.';
+    const st = reviewStates[activeFinding];
+    st.customNote = noteInput.value;
+    if (st.gateState === 'confirmed' || st.ack) {
+      st.ack = false;
+      st.gateState = 'edited';
+      st.logKind = 'reset';
     } else {
-      gateState = 'edited';
+      st.gateState = 'edited';
     }
     renderGateStatus();
   });
 
   ackCheck.addEventListener('change', () => {
+    const st = reviewStates[activeFinding];
+    st.ack = ackCheck.checked;
     renderGateStatus();
   });
 
   confirmBtn.addEventListener('click', () => {
-    if (!ackCheck.checked) return;
-    gateState = 'confirmed';
-    const stamp = new Date().toISOString().slice(0, 19).replace('T', ' ') + ' UTC';
-    gateLog.textContent =
-      lang === 'zh'
-        ? `已记录合成原型复核（${activeFinding.toUpperCase()} · ${stamp}，非专业签核）`
-        : `Logged synthetic review (${activeFinding.toUpperCase()} · ${stamp} · non-statutory)`;
+    const st = reviewStates[activeFinding];
+    if (!st.ack) return;
+    st.gateState = 'confirmed';
+    st.logKind = 'confirmed';
+    st.logStamp = new Date().toISOString().slice(0, 19).replace('T', ' ') + ' UTC';
     renderGateStatus();
   });
 

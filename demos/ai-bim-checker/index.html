@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Visitor interactive staging shell (?demo) for AI BIM Checker: synthetic 16-storey office prototype demonstrating deterministic recalculation, pre/post ghost overlay, controlled clause trace, and human confirmation gate.">
+  <meta name="description" content="AI BIM Checker interactive visitor prototype (?demo): Harbour Tower synthetic 16-storey office prototype demonstrating deterministic recalculation, pre/post ghost comparison, controlled clause trace, and human confirmation gate.">
   <meta name="theme-color" content="#173454">
   <link rel="canonical" href="https://neymarjerry666-ux.github.io/demos/ai-bim-checker/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="AI BIM Checker (?demo) | Jianrui Huang">
-  <meta property="og:description" content="Offline synthetic 16-storey office prototype demonstrating deterministic rule recalculation, ghost comparison, and human review gate. HK statutory applicability unverified.">
+  <meta property="og:description" content="Offline Harbour Tower synthetic 16-storey office prototype demonstrating deterministic rule recalculation, ghost comparison, and human review gate. HK statutory applicability unverified.">
   <meta property="og:url" content="https://neymarjerry666-ux.github.io/demos/ai-bim-checker/">
   <meta property="og:image" content="https://neymarjerry666-ux.github.io/assets/og-cover.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -28,7 +28,7 @@
     </a>
     <div class="mast-right">
       <span class="demo-pill" id="demo-mode-badge" data-t="badge.visitor">Visitor Demo (?demo)</span>
-      <div class="lang-switch" role="group" aria-label="Language" data-t-aria="lang.aria">
+      <div class="lang-switch" role="group" aria-label="Language switch" data-t-aria="lang.aria">
         <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
         <span class="lang-sep" aria-hidden="true">/</span>
         <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false" lang="zh-Hans">中文</button>
@@ -38,12 +38,12 @@
 
   <main id="demo-main" class="wrap demo-main">
     <section class="demo-intro" aria-labelledby="demo-title">
-      <p class="discipline" data-t="kicker">Offline Research Prototype · Staging Shell</p>
-      <h1 id="demo-title" class="demo-h1" data-t="title">AI BIM Checker — Visitor Interactive Shell</h1>
-      <p class="demo-lead" data-t="lead">Interactive staging shell for the synthetic 16-storey office building prototype supporting the short paper on AI-assisted building model checking and conditions for professional sign-off. All paths are subpath-relative for GitHub Pages and ready for drop-in replacement by ai-bim-checker/web/.</p>
+      <p class="discipline" data-t="kicker">Offline Research Prototype · Harbour Tower (Synthetic 16-Storey Office)</p>
+      <h1 id="demo-title" class="demo-h1" data-t="title">AI BIM Checker — Visitor Interactive Prototype</h1>
+      <p class="demo-lead" data-t="lead">Offline interactive companion to the short paper on AI-assisted building model checking and conditions for professional sign-off. Inspect three Level 3F Harbour Tower synthetic scenarios covering deterministic recalculation, pre/post ghost geometry comparison, controlled clause tracing, and a human confirmation gate.</p>
 
       <div class="boundary-strip" role="note" aria-label="Mandatory scope boundaries" data-t-aria="boundary.aria">
-        <span data-t="b.synthetic">Synthetic 16-storey office prototype</span>
+        <span data-t="b.synthetic">Synthetic 16-storey office prototype (Harbour Tower)</span>
         <span data-t="b.hk">Hong Kong statutory applicability unverified</span>
         <span data-t="b.exp">Independent four-group experiments in progress</span>
         <span data-t="b.signoff">Does not constitute professional sign-off</span>
@@ -54,8 +54,8 @@
       <div class="demo-card">
         <div class="demo-card-head">
           <div>
-            <strong data-t="stage.title">Synthetic 16-Storey Elevation · Ghost Comparison</strong>
-            <span class="demo-sub" data-t="stage.sub">Select a synthetic finding and toggle pre/post remediation overlay</span>
+            <strong data-t="stage.title">Harbour Tower 16-Storey Elevation · 3F Inspection</strong>
+            <span class="demo-sub" data-t="stage.sub">Select a Level 3F synthetic scenario and toggle pre/post remediation ghost overlay</span>
           </div>
           <div class="ghost-controls" role="group" aria-label="Geometry display mode" data-t-aria="ghost.aria">
             <button type="button" class="filter-pill" data-ghost-mode="pre" aria-pressed="false" data-t="ghost.pre">Pre-fix</button>
@@ -65,55 +65,61 @@
         </div>
 
         <div class="demo-blueprint">
-          <svg id="tower-svg" viewBox="0 0 420 270" width="420" height="270" role="img" aria-label="Synthetic 16-storey office schematic elevation">
+          <svg id="tower-svg" viewBox="0 0 460 274" width="460" height="274" role="img" aria-label="Harbour Tower synthetic 16-storey office elevation with 3F detail callout" data-t-aria="svg.aria">
             <g fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1">
-              <rect x="44" y="18" width="144" height="224"/>
-              <line x1="44" y1="32" x2="188" y2="32"/>
-              <line x1="44" y1="46" x2="188" y2="46"/>
-              <line x1="44" y1="60" x2="188" y2="60"/>
-              <line x1="44" y1="74" x2="188" y2="74"/>
-              <line x1="44" y1="88" x2="188" y2="88"/>
-              <line x1="44" y1="102" x2="188" y2="102"/>
-              <line x1="44" y1="116" x2="188" y2="116"/>
-              <line x1="44" y1="130" x2="188" y2="130"/>
-              <line x1="44" y1="144" x2="188" y2="144"/>
-              <line x1="44" y1="158" x2="188" y2="158"/>
-              <line x1="44" y1="172" x2="188" y2="172"/>
-              <line x1="44" y1="186" x2="188" y2="186"/>
-              <line x1="44" y1="200" x2="188" y2="200"/>
-              <line x1="44" y1="214" x2="188" y2="214"/>
-              <line x1="44" y1="228" x2="188" y2="228"/>
+              <rect x="44" y="18" width="136" height="224"/>
+              <line x1="44" y1="32" x2="180" y2="32"/>
+              <line x1="44" y1="46" x2="180" y2="46"/>
+              <line x1="44" y1="60" x2="180" y2="60"/>
+              <line x1="44" y1="74" x2="180" y2="74"/>
+              <line x1="44" y1="88" x2="180" y2="88"/>
+              <line x1="44" y1="102" x2="180" y2="102"/>
+              <line x1="44" y1="116" x2="180" y2="116"/>
+              <line x1="44" y1="130" x2="180" y2="130"/>
+              <line x1="44" y1="144" x2="180" y2="144"/>
+              <line x1="44" y1="158" x2="180" y2="158"/>
+              <line x1="44" y1="172" x2="180" y2="172"/>
+              <line x1="44" y1="186" x2="180" y2="186"/>
+              <line x1="44" y1="200" x2="180" y2="200"/>
+              <line x1="44" y1="214" x2="180" y2="214"/>
+              <line x1="44" y1="228" x2="180" y2="228"/>
             </g>
             <g fill="#a9c0d9" font-family="ui-monospace, Menlo, monospace" font-size="9">
-              <text x="16" y="29">L16</text>
-              <text x="16" y="57">L14</text>
-              <text x="16" y="99">L11</text>
-              <text x="16" y="169">L06</text>
-              <text x="16" y="239">L01</text>
+              <text x="14" y="29">16F</text>
+              <text x="14" y="85">12F</text>
+              <text x="18" y="141">8F</text>
+              <text x="18" y="211" fill="#ffffff" font-weight="700">3F</text>
+              <text x="18" y="239">1F</text>
             </g>
-            <!-- Active floor highlight -->
-            <rect id="svg-floor-band" x="44" y="158" width="144" height="14" fill="rgba(255,255,255,0.14)" stroke="#ffffff" stroke-width="1"/>
+            <!-- Level 3F highlight band (row 14 of 16: y = 18 + 13*14 = 200) -->
+            <rect id="svg-floor-band" x="44" y="200" width="136" height="14" fill="rgba(255,255,255,0.18)" stroke="#ffffff" stroke-width="1.2"/>
+            <line x1="180" y1="207" x2="206" y2="140" stroke="rgba(255,255,255,0.45)" stroke-dasharray="3 3" stroke-width="1"/>
             <!-- Detail callout box on right -->
-            <rect x="218" y="34" width="182" height="192" rx="4" fill="rgba(14,25,41,0.42)" stroke="rgba(255,255,255,0.3)"/>
-            <text id="svg-detail-label" x="232" y="56" fill="#ffffff" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="600">L06 · CORRIDOR SECTION</text>
+            <rect x="206" y="26" width="242" height="214" rx="4" fill="rgba(14,25,41,0.46)" stroke="rgba(255,255,255,0.3)"/>
+            <text id="svg-detail-label" x="218" y="48" fill="#ffffff" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="600">3F · CORRIDOR C-03 [O-01]</text>
             <!-- Pre-fix dashed ghost geometry -->
             <g id="svg-pre-group">
-              <rect x="252" y="88" width="84" height="72" fill="rgba(184,107,25,0.28)" stroke="#f0b26a" stroke-dasharray="5 3" stroke-width="1.6"/>
-              <text id="svg-pre-dim" x="252" y="178" fill="#f0b26a" font-family="ui-monospace, Menlo, monospace" font-size="10">Pre-fix: 1,050 mm</text>
+              <rect x="242" y="78" width="90" height="72" fill="rgba(184,107,25,0.28)" stroke="#f0b26a" stroke-dasharray="5 3" stroke-width="1.6"/>
+              <text id="svg-pre-dim" x="218" y="176" fill="#f0b26a" font-family="ui-monospace, Menlo, monospace" font-size="8.5">Pre-fix: 1,050 mm (200 mm cabinet)</text>
             </g>
             <!-- Post-fix solid geometry -->
             <g id="svg-post-group">
-              <rect x="252" y="80" width="114" height="80" fill="rgba(255,255,255,0.14)" stroke="#ffffff" stroke-width="1.8"/>
-              <text id="svg-post-dim" x="252" y="198" fill="#ffffff" font-family="ui-monospace, Menlo, monospace" font-size="10">Post-fix: 1,250 mm</text>
+              <rect x="242" y="72" width="124" height="78" fill="rgba(255,255,255,0.14)" stroke="#ffffff" stroke-width="1.8"/>
+              <text id="svg-post-dim" x="218" y="196" fill="#ffffff" font-family="ui-monospace, Menlo, monospace" font-size="8.5">Post-fix: 1,250 mm (cabinet recessed)</text>
             </g>
-            <text id="svg-limit-dim" x="232" y="216" fill="#a9c0d9" font-family="ui-monospace, Menlo, monospace" font-size="9.5">Synthetic threshold: ≥ 1,200 mm</text>
+            <!-- Optional constraint line (e.g. AC8 duct cap on R-08) -->
+            <g id="svg-cap-group" style="display:none">
+              <line x1="224" y1="74" x2="432" y2="74" stroke="#8ad3ff" stroke-dasharray="6 3" stroke-width="1.4"/>
+              <text id="svg-cap-label" x="224" y="68" fill="#8ad3ff" font-family="ui-monospace, Menlo, monospace" font-size="8.5">AC8 duct cap: 2,700 mm</text>
+            </g>
+            <text id="svg-limit-dim" x="218" y="220" fill="#a9c0d9" font-family="ui-monospace, Menlo, monospace" font-size="8.5">Sim. threshold: ≥ 1,200 mm · HK-D pending</text>
           </svg>
         </div>
 
-        <div class="finding-tabs" role="group" aria-label="Synthetic finding selector" data-t-aria="findings.aria">
-          <button type="button" class="filter-pill" data-finding="f1" aria-pressed="true" data-t="f1.btn">L06 · Corridor</button>
-          <button type="button" class="filter-pill" data-finding="f2" aria-pressed="false" data-t="f2.btn">L11 · Staircase</button>
-          <button type="button" class="filter-pill" data-finding="f3" aria-pressed="false" data-t="f3.btn">L14 · Headroom</button>
+        <div class="finding-tabs" role="group" aria-label="Harbour Tower 3F scenario selector" data-t-aria="findings.aria">
+          <button type="button" class="filter-pill" data-finding="f1" aria-pressed="true" data-t="f1.btn">3F C-03 · O-01</button>
+          <button type="button" class="filter-pill" data-finding="f2" aria-pressed="false" data-t="f2.btn">3F R-08 · O-04</button>
+          <button type="button" class="filter-pill" data-finding="f3" aria-pressed="false" data-t="f3.btn">3F D-07 · P-01</button>
         </div>
       </div>
 
@@ -126,26 +132,26 @@
         <div class="demo-review-body">
           <dl class="calc-grid">
             <div>
-              <dt data-t="calc.pre">Pre-remediation</dt>
+              <dt id="calc-pre-label">Pre-remediation</dt>
               <dd id="calc-pre-val">1,050 mm</dd>
             </div>
             <div>
-              <dt data-t="calc.post">Post-remediation</dt>
+              <dt id="calc-post-label">Post-remediation</dt>
               <dd id="calc-post-val">1,250 mm</dd>
             </div>
             <div>
-              <dt data-t="calc.limit">Synthetic rule threshold</dt>
+              <dt id="calc-limit-label">Simulated project threshold</dt>
               <dd id="calc-limit-val">≥ 1,200 mm</dd>
             </div>
             <div>
-              <dt data-t="calc.delta">Deterministic delta</dt>
-              <dd id="calc-delta-val">+200 mm (pass in prototype)</dd>
+              <dt id="calc-delta-label">Deterministic status</dt>
+              <dd id="calc-delta-val">+200 mm · HK-D source pending</dd>
             </div>
           </dl>
 
           <div class="clause-box">
             <div class="clause-head">
-              <strong data-t="clause.title">Controlled clause trace (synthetic test corpus)</strong>
+              <strong data-t="clause.title">Controlled clause &amp; provenance trace</strong>
               <span class="clause-warn" data-t="clause.unverified">HK statutory applicability unverified</span>
             </div>
             <p id="clause-excerpt" class="clause-text"></p>
@@ -153,11 +159,11 @@
 
           <div class="gate-box">
             <label for="reviewer-note" class="gate-label" data-t="gate.noteLabel">Reviewer rationale (editing resets confirmation gate)</label>
-            <textarea id="reviewer-note" rows="2"></textarea>
+            <textarea id="reviewer-note" rows="3"></textarea>
             <div class="gate-actions">
               <label class="gate-check">
                 <input type="checkbox" id="gate-ack">
-                <span data-t="gate.ack">I checked the synthetic delta and understand this is not professional sign-off.</span>
+                <span data-t="gate.ack">I checked the deterministic result and understand this prototype does not constitute professional sign-off.</span>
               </label>
               <button type="button" class="btn-primary gate-btn" id="gate-confirm-btn" disabled data-t="gate.confirm">Record prototype review</button>
             </div>
@@ -166,13 +172,6 @@
         </div>
       </div>
     </section>
-
-    <details class="migration-box">
-      <summary data-t="mig.summary">Staging note · Drop-in checklist for ai-bim-checker/web/</summary>
-      <div class="migration-body">
-        <p data-t="mig.desc">This lightweight visitor shell occupies demos/ai-bim-checker/ so the main portfolio link (?demo) and static audits work end-to-end. When ready to replace with the full ai-bim-checker/web/ build, copy its static bundle into demos/ai-bim-checker/ using relative paths only (./...) and run node scripts/audit_site.mjs.</p>
-      </div>
-    </details>
   </main>
 </body>
 </html>
