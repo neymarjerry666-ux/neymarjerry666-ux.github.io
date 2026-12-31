@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AI BIM Checker interactive visitor prototype (?demo): Harbour Tower synthetic 16-storey office prototype demonstrating deterministic recalculation, pre/post ghost comparison, controlled clause trace, and human confirmation gate.">
+  <meta name="theme-color" content="#173454">
+  <link rel="canonical" href="https://neymarjerry666-ux.github.io/demos/ai-bim-checker/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AI BIM Checker (?demo) | Jianrui Huang">
+  <meta property="og:description" content="Offline Harbour Tower synthetic 16-storey office prototype demonstrating deterministic rule recalculation, ghost comparison, and human review gate. HK statutory applicability unverified.">
+  <meta property="og:url" content="https://neymarjerry666-ux.github.io/demos/ai-bim-checker/">
+  <meta property="og:image" content="https://neymarjerry666-ux.github.io/assets/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>AI BIM Checker (?demo) | Jianrui Huang</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23173454'/%3E%3Cpath d='M5 10h22M5 17h22M5 24h22M11 24L22 10' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="./demo.css">
+  <script src="./demo.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#demo-main" data-t="skip">Skip to demo</a>
+
+  <header class="wrap mast">
+    <a class="identity" href="../../index.html#ai-bim-checker">
+      <span class="rails" aria-hidden="true"></span>
+      <span data-t="back">← Back to Portfolio</span>
+    </a>
+    <div class="mast-right">
+      <span class="demo-pill" id="demo-mode-badge" data-t="badge.visitor">Visitor Demo (?demo)</span>
+      <div class="lang-switch" role="group" aria-label="Language switch" data-t-aria="lang.aria">
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+        <span class="lang-sep" aria-hidden="true">/</span>
+        <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false" lang="zh-Hans">中文</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="demo-main" class="wrap demo-main">
+    <section class="demo-intro" aria-labelledby="demo-title">
+      <p class="discipline" data-t="kicker">Offline Research Prototype · Harbour Tower (Synthetic 16-Storey Office)</p>
+      <h1 id="demo-title" class="demo-h1" data-t="title">AI BIM Checker — Visitor Interactive Prototype</h1>
+      <p class="demo-lead" data-t="lead">Offline interactive companion to the short paper on AI-assisted building model checking and conditions for professional sign-off. Inspect three Level 3F Harbour Tower synthetic scenarios covering deterministic recalculation, pre/post ghost geometry comparison, controlled clause tracing, and a human confirmation gate.</p>
+
+      <div class="boundary-strip" role="note" aria-label="Mandatory scope boundaries" data-t-aria="boundary.aria">
+        <span data-t="b.synthetic">Synthetic 16-storey office prototype (Harbour Tower)</span>
+        <span data-t="b.hk">Hong Kong statutory applicability unverified</span>
+        <span data-t="b.exp">Independent four-group experiments in progress</span>
+        <span data-t="b.signoff">Does not constitute professional sign-off</span>
+      </div>
+    </section>
+
+    <section class="demo-grid" aria-label="Interactive prototype workspace" data-t-aria="workspace.aria">
+      <div class="demo-card">
+        <div class="demo-card-head">
+          <div>
+            <strong data-t="stage.title">Harbour Tower 16-Storey Elevation · 3F Inspection</strong>
+            <span class="demo-sub" data-t="stage.sub">Select a Level 3F synthetic scenario and toggle pre/post remediation ghost overlay</span>
+          </div>
+          <div class="ghost-controls" role="group" aria-label="Geometry display mode" data-t-aria="ghost.aria">
+            <button type="button" class="filter-pill" data-ghost-mode="pre" aria-pressed="false" data-t="ghost.pre">Pre-fix</button>
+            <button type="button" class="filter-pill" data-ghost-mode="overlay" aria-pressed="true" data-t="ghost.overlay">Ghost overlay</button>
+            <button type="button" class="filter-pill" data-ghost-mode="post" aria-pressed="false" data-t="ghost.post">Post-fix</button>
+          </div>
+        </div>
+
+        <div class="demo-blueprint">
+          <svg id="tower-svg" viewBox="0 0 460 274" width="460" height="274" role="img" aria-label="Harbour Tower synthetic 16-storey office elevation with 3F detail callout" data-t-aria="svg.aria">
+            <g fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1">
+              <rect x="44" y="18" width="136" height="224"/>
+              <line x1="44" y1="32" x2="180" y2="32"/>
+              <line x1="44" y1="46" x2="180" y2="46"/>
+              <line x1="44" y1="60" x2="180" y2="60"/>
+              <line x1="44" y1="74" x2="180" y2="74"/>
+              <line x1="44" y1="88" x2="180" y2="88"/>
+              <line x1="44" y1="102" x2="180" y2="102"/>
+              <line x1="44" y1="116" x2="180" y2="116"/>
+              <line x1="44" y1="130" x2="180" y2="130"/>
+              <line x1="44" y1="144" x2="180" y2="144"/>
+              <line x1="44" y1="158" x2="180" y2="158"/>
+              <line x1="44" y1="172" x2="180" y2="172"/>
+              <line x1="44" y1="186" x2="180" y2="186"/>
+              <line x1="44" y1="200" x2="180" y2="200"/>
+              <line x1="44" y1="214" x2="180" y2="214"/>
+              <line x1="44" y1="228" x2="180" y2="228"/>
+            </g>
+            <g fill="#a9c0d9" font-family="ui-monospace, Menlo, monospace" font-size="9">
+              <text x="14" y="29">16F</text>
+              <text x="14" y="85">12F</text>
+              <text x="18" y="141">8F</text>
+              <text x="18" y="211" fill="#ffffff" font-weight="700">3F</text>
+              <text x="18" y="239">1F</text>
+            </g>
+            <!-- Level 3F highlight band (row 14 of 16: y = 18 + 13*14 = 200) -->
+            <rect id="svg-floor-band" x="44" y="200" width="136" height="14" fill="rgba(255,255,255,0.18)" stroke="#ffffff" stroke-width="1.2"/>
+            <line x1="180" y1="207" x2="206" y2="140" stroke="rgba(255,255,255,0.45)" stroke-dasharray="3 3" stroke-width="1"/>
+            <!-- Detail callout box on right -->
+            <rect x="206" y="26" width="242" height="214" rx="4" fill="rgba(14,25,41,0.46)" stroke="rgba(255,255,255,0.3)"/>
+            <text id="svg-detail-label" x="218" y="48" fill="#ffffff" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="600">3F · CORRIDOR C-03 [O-01]</text>
+            <!-- Pre-fix dashed ghost geometry -->
+            <g id="svg-pre-group">
+              <rect x="242" y="78" width="90" height="72" fill="rgba(184,107,25,0.28)" stroke="#f0b26a" stroke-dasharray="5 3" stroke-width="1.6"/>
+              <text id="svg-pre-dim" x="218" y="176" fill="#f0b26a" font-family="ui-monospace, Menlo, monospace" font-size="8.5">Pre-fix: 1,050 mm (200 mm cabinet)</text>
+            </g>
+            <!-- Post-fix solid geometry -->
+            <g id="svg-post-group">
+              <rect x="242" y="72" width="124" height="78" fill="rgba(255,255,255,0.14)" stroke="#ffffff" stroke-width="1.8"/>
+              <text id="svg-post-dim" x="218" y="196" fill="#ffffff" font-family="ui-monospace, Menlo, monospace" font-size="8.5">Post-fix: 1,250 mm (cabinet recessed)</text>
+            </g>
+            <!-- Optional constraint line (e.g. AC8 duct cap on R-08) -->
+            <g id="svg-cap-group" style="display:none">
+              <line x1="224" y1="74" x2="432" y2="74" stroke="#8ad3ff" stroke-dasharray="6 3" stroke-width="1.4"/>
+              <text id="svg-cap-label" x="224" y="68" fill="#8ad3ff" font-family="ui-monospace, Menlo, monospace" font-size="8.5">AC8 duct cap: 2,700 mm</text>
+            </g>
+            <text id="svg-limit-dim" x="218" y="220" fill="#a9c0d9" font-family="ui-monospace, Menlo, monospace" font-size="8.5">Sim. threshold: ≥ 1,200 mm · HK-D pending</text>
+          </svg>
+        </div>
+
+        <div class="finding-tabs" role="group" aria-label="Harbour Tower 3F scenario selector" data-t-aria="findings.aria">
+          <button type="button" class="filter-pill" data-finding="f1" aria-pressed="true" data-t="f1.btn">3F C-03 · O-01</button>
+          <button type="button" class="filter-pill" data-finding="f2" aria-pressed="false" data-t="f2.btn">3F R-08 · O-04</button>
+          <button type="button" class="filter-pill" data-finding="f3" aria-pressed="false" data-t="f3.btn">3F D-07 · P-01</button>
+        </div>
+      </div>
+
+      <div class="demo-card demo-review-panel">
+        <div class="demo-card-head">
+          <strong data-t="review.title">Deterministic Recalculation &amp; Human Review Gate</strong>
+          <span class="status-chip" id="gate-status-chip" data-t="gate.pending">Pending human review</span>
+        </div>
+
+        <div class="demo-review-body">
+          <dl class="calc-grid">
+            <div>
+              <dt id="calc-pre-label">Pre-remediation</dt>
+              <dd id="calc-pre-val">1,050 mm</dd>
+            </div>
+            <div>
+              <dt id="calc-post-label">Post-remediation</dt>
+              <dd id="calc-post-val">1,250 mm</dd>
+            </div>
+            <div>
+              <dt id="calc-limit-label">Simulated project threshold</dt>
+              <dd id="calc-limit-val">≥ 1,200 mm</dd>
+            </div>
+            <div>
+              <dt id="calc-delta-label">Deterministic status</dt>
+              <dd id="calc-delta-val">+200 mm · HK-D source pending</dd>
+            </div>
+          </dl>
+
+          <div class="clause-box">
+            <div class="clause-head">
+              <strong data-t="clause.title">Controlled clause &amp; provenance trace</strong>
+              <span class="clause-warn" data-t="clause.unverified">HK statutory applicability unverified</span>
+            </div>
+            <p id="clause-excerpt" class="clause-text"></p>
+          </div>
+
+          <div class="gate-box">
+            <label for="reviewer-note" class="gate-label" data-t="gate.noteLabel">Reviewer rationale (editing resets confirmation gate)</label>
+            <textarea id="reviewer-note" rows="3"></textarea>
+            <div class="gate-actions">
+              <label class="gate-check">
+                <input type="checkbox" id="gate-ack">
+                <span data-t="gate.ack">I checked the deterministic result and understand this prototype does not constitute professional sign-off.</span>
+              </label>
+              <button type="button" class="btn-primary gate-btn" id="gate-confirm-btn" disabled data-t="gate.confirm">Record prototype review</button>
+            </div>
+            <p class="gate-log" id="gate-log" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
